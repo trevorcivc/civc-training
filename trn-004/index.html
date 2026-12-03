@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CIVC TRN-004 Oat Processing Operator Qualification">
+  <title>TRN-004 Oat Processing Operator Qualification | CIVC Training</title>
+  <link rel="stylesheet" href="./css/trn-004.css">
+</head>
+<body>
+<div id="trn004Course" class="trn004">
+  <div class="op-progress-shell">
+    <div class="op-progress-meta">
+      <span id="opProgressText">Core progress: 0%</span>
+      <span id="opProgressStatus" aria-live="polite">Begin with the Operator Core</span>
+    </div>
+
+    <div
+      id="opProgressTrack"
+      class="op-progress-track"
+      role="progressbar"
+      aria-label="TRN-004 operator core progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div id="opProgressBar" class="op-progress-bar"></div>
+    </div>
+  </div>
+
+  <header id="top" class="op-hero">
+    <div class="op-wrap op-hero-content">
+      <div class="op-eyebrow">CIVC Operator Training • TRN-004</div>
+
+      <h1>Oat Processing Operator Qualification</h1>
+
+      <p class="op-hero-message">
+        Every Operator Protects Process and Organic Integrity
+      </p>
+
+      <p class="op-hero-description">
+        Complete the common operator and organic-production core, then open
+        only the equipment-line module assigned by the supervisor or trainer.
+      </p>
+
+      <div class="op-hero-actions">
+        <a href="#core" class="op-button op-button-gold">
+          Start Operator Core ↓
+        </a>
+
+        <a href="../" class="op-button op-button-outline">
+          Training Center
+        </a>
+      </div>
+
+      <div class="op-course-facts">
+        <div>
+          <strong>Knowledge</strong>
+          <span>Operator + Organic Core</span>
+        </div>
+
+        <div>
+          <strong>Assessment</strong>
+          <span>Official TRN-004 Form</span>
+        </div>
+
+        <div>
+          <strong>Practical</strong>
+          <span>Exact equipment observed</span>
+        </div>
+
+        <div>
+          <strong>Authorization</strong>
+          <span>Recorded scope only</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="op-course-menu" aria-label="TRN-004 course navigation">
+    <div class="op-menu-inner">
+      <a href="#core">1. Core</a>
+      <a href="#preop">2. Pre-Op</a>
+      <a href="#organic">3. Organic</a>
+      <a href="#deviation">4. Deviations</a>
+      <a href="#knowledge">5. Quiz</a>
+      <a href="#lines">6. Equipment Lines</a>
+      <a href="#qualification">7. Qualification</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="core" class="op-section">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number">01</div>
+
+          <div>
+            <p class="op-kicker">COMMON OPERATOR CORE</p>
+
+            <h2>Think Before Start</h2>
+
+            <p class="op-lead">
+              A machine may continue running after material identity, organic
+              status, product status, cleaning, segregation, specification,
+              foreign-material control, weight, label, route, or record
+              control has already been lost.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-foundation-grid">
+          <article>
+            <span>01</span>
+            <div class="op-icon">🏷️</div>
+            <h3>Material Identity</h3>
+            <p>
+              Verify product, exact lot, release/HOLD status, organic or
+              non-organic status, and applicable gluten-free controls.
+            </p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <div class="op-icon">🧹</div>
+            <h3>Cleaning &amp; Segregation</h3>
+            <p>
+              Verify previous product, required cleaning evidence, line
+              clearance, route, containers, and commingling controls.
+            </p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <div class="op-icon">⚙️</div>
+            <h3>Process Controls</h3>
+            <p>
+              Protect equipment configuration, screens, magnets, weights,
+              labels, coding, package integrity, route, and checks.
+            </p>
+          </article>
+
+          <article>
+            <span>04</span>
+            <div class="op-icon">📝</div>
+            <h3>Truthful Records</h3>
+            <p>
+              Record the actual work, result, abnormal condition, product
+              boundary, cleaning evidence, and final status.
+            </p>
+          </article>
+        </div>
+
+        <div id="coreActivity" class="op-interactive">
+          <div class="op-interactive-heading">
+            <span>START DECISION</span>
+            <h3>Select every condition required before an operator starts</h3>
+          </div>
+
+          <div class="op-core-grid">
+            <button type="button" data-core="identity">
+              Product, lot, and status verified
+            </button>
+
+            <button type="button" data-core="instruction">
+              Current instruction and order available
+            </button>
+
+            <button type="button" data-core="equipment">
+              Correct equipment, route, and controls
+            </button>
+
+            <button type="button" data-core="cleaning">
+              Required cleaning and line clearance verified
+            </button>
+
+            <button type="button" data-core="records">
+              Required records available
+            </button>
+
+            <button type="button" data-core="guess">
+              A coworker remembers the setup
+            </button>
+          </div>
+
+          <button type="button" id="checkCore" class="op-check">
+            Check Start Requirements
+          </button>
+
+          <div id="coreFeedback" class="op-result" aria-live="polite"></div>
+        </div>
+
+        <div class="op-takeaway">
+          <span>CIVC TAKEAWAY</span>
+          <strong>
+            Qualification means protecting process control and organic
+            integrity, not merely knowing how to make equipment move.
+          </strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="preop" class="op-section op-section-alt">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number">02</div>
+
+          <div>
+            <p class="op-kicker">BEFORE ENERGY IS APPLIED</p>
+            <h2>Pre-Operational Verification</h2>
+            <p class="op-lead">
+              Startup begins before the Start button is pressed. Explore all
+              thirteen controls.
+            </p>
+          </div>
+        </div>
+
+        <div id="preopActivity" class="op-interactive">
+          <div class="op-interactive-heading">
+            <span>PRE-OP BOARD</span>
+            <h3>Inspect every startup-control area</h3>
+          </div>
+
+          <div class="op-preop-grid">
+            <button type="button" data-preop="order">
+              <span>📋</span>
+              Production Order
+            </button>
+
+            <button type="button" data-preop="spec">
+              <span>📐</span>
+              Current Specification
+            </button>
+
+            <button type="button" data-preop="lot">
+              <span>🏷️</span>
+              Verified Lot
+            </button>
+
+            <button type="button" data-preop="material">
+              <span>🌾</span>
+              Material at Machine
+            </button>
+
+            <button type="button" data-preop="organic">
+              <span>🌱</span>
+              Organic Status
+            </button>
+
+            <button type="button" data-preop="status">
+              <span>⛔</span>
+              Release / HOLD
+            </button>
+
+            <button type="button" data-preop="previous">
+              <span>↩️</span>
+              Previous Product
+            </button>
+
+            <button type="button" data-preop="clean">
+              <span>🧹</span>
+              Cleaning Evidence
+            </button>
+
+            <button type="button" data-preop="clearance">
+              <span>↔️</span>
+              Line Clearance
+            </button>
+
+            <button type="button" data-preop="guards">
+              <span>🛡️</span>
+              Guards &amp; Covers
+            </button>
+
+            <button type="button" data-preop="devices">
+              <span>🧲</span>
+              Screens / Magnets
+            </button>
+
+            <button type="button" data-preop="labels">
+              <span>🔖</span>
+              Labels / Containers
+            </button>
+
+            <button type="button" data-preop="records">
+              <span>📝</span>
+              Required Records
+            </button>
+          </div>
+
+          <div id="preopDetail" class="op-detail-panel" aria-live="polite">
+            Select a pre-op item to inspect it.
+          </div>
+
+          <div id="preopResult" class="op-result" aria-live="polite"></div>
+        </div>
+
+        <div class="op-stop-box">
+          <strong>DO NOT START</strong>
+          <p>
+            If product, lot, organic status, release status, previous product,
+            cleaning evidence, segregation, route, equipment configuration,
+            required control, maintenance condition, instruction, or record
+            cannot be verified.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="organic" class="op-section">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number op-number-organic">03</div>
+
+          <div>
+            <p class="op-kicker">ORGANIC PRODUCTION &amp; CHANGEOVER</p>
+            <h2>Protect Organic Status Before and During the Run</h2>
+            <p class="op-lead">
+              Operators verify the approved start condition. Operators do not
+              certify suppliers, approve labels or inputs, release HOLD, or
+              independently restore organic status.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-organic-rule">
+          <div>🌱</div>
+          <p>
+            <strong>CIVC changeover evidence:</strong> use the current
+            controlled cleaning evidence applicable to the work, including
+            the active Daily Cleaning Log and applicable equipment or
+            production records. Do not invent, backfill, or expect a separate
+            organic-changeover record unless CIVC later approves and
+            implements one.
+          </p>
+        </div>
+
+        <div id="organicSequence" class="op-interactive">
+          <div class="op-interactive-heading">
+            <span>ORGANIC START SEQUENCE</span>
+            <h3>Build the required sequence</h3>
+          </div>
+
+          <div class="op-sequence-slots op-organic-slots">
+            <div data-organic-slot="0">
+              <span>1</span>
+              <strong>First</strong>
+            </div>
+
+            <div data-organic-slot="1">
+              <span>2</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="2">
+              <span>3</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="3">
+              <span>4</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="4">
+              <span>5</span>
+              <strong>Last</strong>
+            </div>
+          </div>
+
+          <div class="op-organic-actions">
+            <button type="button" data-organic-action="clean">
+              Verify cleaning and line clearance
+            </button>
+
+            <button type="button" data-organic-action="order">
+              Verify order, formula, and organic status
+            </button>
+
+            <button type="button" data-organic-action="route">
+              Verify route, containers, labels, and segregation
+            </button>
+
+            <button type="button" data-organic-action="material">
+              Verify exact material and lot
+            </button>
+
+            <button type="button" data-organic-action="previous">
+              Verify previous product
+            </button>
+          </div>
+
+          <div
+            id="organicSequenceFeedback"
+            class="op-result"
+            aria-live="polite"
+          ></div>
+
+          <button
+            type="button"
+            id="resetOrganicSequence"
+            class="op-reset"
+          >
+            Reset Sequence
+          </button>
+        </div>
+
+        <div id="organicScenario" class="op-interactive">
+          <div class="op-interactive-heading">
+            <span>NO-START SCENARIO</span>
+            <h3>An organic run follows a non-organic run</h3>
+          </div>
+
+          <div class="op-scenario">
+            <p>
+              The equipment appears clean. The operator says the cleaning was
+              completed, but the applicable Daily Cleaning Log or other
+              required cleaning evidence cannot be verified.
+            </p>
+
+            <p><strong>Select every required response.</strong></p>
+          </div>
+
+          <div class="op-organic-response-grid">
+            <button type="button" data-organic-response="stop">
+              Do not start organic production
+            </button>
+
+            <button type="button" data-organic-response="protect">
+              Protect the line, materials, and staged packaging
+            </button>
+
+            <button type="button" data-organic-response="report">
+              Report to supervision or Quality
+            </button>
+
+            <button type="button" data-organic-response="backfill">
+              Backfill the cleaning record from memory
+            </button>
+
+            <button type="button" data-organic-response="test">
+              Run a small amount and inspect it
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="checkOrganicScenario"
+            class="op-check"
+          >
+            Check Organic Response
+          </button>
+
+          <div
+            id="organicScenarioFeedback"
+            class="op-result"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="op-organic-grid">
+          <article>
+            <span>🏷️</span>
+            <h3>During Production</h3>
+            <p>
+              Keep source material, WIP, partial containers, finished
+              product, purge, rework, rejects, and by-products identified.
+            </p>
+          </article>
+
+          <article>
+            <span>↔️</span>
+            <h3>Prevent Commingling</h3>
+            <p>
+              Do not introduce unidentified material, substitute ingredients,
+              use an unverified route, or mix questionable rework into an
+              organic run.
+            </p>
+          </article>
+
+          <article>
+            <span>🚧</span>
+            <h3>Maintenance / Construction</h3>
+            <p>
+              After affected work, verify required cleaning, inspection, line
+              clearance, and return-to-service approval before restart.
+            </p>
+          </article>
+
+          <article>
+            <span>🛑</span>
+            <h3>Authority Boundary</h3>
+            <p>
+              Operators stop, protect, identify the boundary, preserve
+              evidence, and report. Authorized personnel decide disposition
+              and organic status.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="deviation" class="op-section op-section-alt">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number">04</div>
+
+          <div>
+            <p class="op-kicker">WHEN NORMAL IS LOST</p>
+            <h2>STOP → BOUNDARY → PROTECT/HOLD → REPORT</h2>
+            <p class="op-lead">
+              When a process or organic control fails, protect potentially
+              affected product back to the appropriate last acceptable check.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-spr-grid">
+          <article>
+            <div>🛑</div>
+            <span>STEP 1</span>
+            <h3>STOP</h3>
+            <p>
+              Stop or control the affected process within the operator's
+              authority.
+            </p>
+          </article>
+
+          <article>
+            <div>📍</div>
+            <span>STEP 2</span>
+            <h3>BOUNDARY</h3>
+            <p>
+              Identify the affected product from the last acceptable check.
+            </p>
+          </article>
+
+          <article>
+            <div>🛡️</div>
+            <span>STEP 3</span>
+            <h3>PROTECT / HOLD</h3>
+            <p>
+              Protect product, status, records, equipment, and evidence.
+            </p>
+          </article>
+        </div>
+
+        <div id="boundaryActivity" class="op-interactive">
+          <div class="op-interactive-heading">
+            <span>PRODUCT-BOUNDARY ACTIVITY</span>
+            <h3>A required control fails during production</h3>
+          </div>
+
+          <div class="op-sequence-slots">
+            <div data-boundary-slot="0">
+              <span>1</span>
+              <strong>First</strong>
+            </div>
+
+            <div data-boundary-slot="1">
+              <span>2</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-boundary-slot="2">
+              <span>3</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-boundary-slot="3">
+              <span>4</span>
+              <strong>Last</strong>
+            </div>
+          </div>
+
+          <div class="op-sequence-actions">
+            <button type="button" data-boundary-action="hold">
+              Protect/HOLD affected product
+            </button>
+
+            <button type="button" data-boundary-action="stop">
+              Stop the affected process
+            </button>
+
+            <button type="button" data-boundary-action="boundary">
+              Establish boundary from last acceptable check
+            </button>
+
+            <button type="button" data-boundary-action="report">
+              Preserve findings and report
+            </button>
+          </div>
+
+          <div
+            id="boundaryFeedback"
+            class="op-result"
+            aria-live="polite"
+          ></div>
+
+          <button type="button" id="resetBoundary" class="op-reset">
+            Reset Scenario
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="knowledge" class="op-section">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number">05</div>
+
+          <div>
+            <p class="op-kicker">KNOWLEDGE EVIDENCE</p>
+            <h2>Official TRN-004 Knowledge Check</h2>
+            <p class="op-lead">
+              Passing confirms common operator knowledge. Passing does not
+              authorize independent operation or organic disposition
+              decisions.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-quiz-summary">
+          <div class="op-quiz-icon">✓</div>
+
+          <div>
+            <h3>Complete the official assessment</h3>
+            <ul>
+              <li>Complete every question.</li>
+              <li>
+                Organic start, cleaning evidence, commingling, HOLD, and
+                escalation questions are critical.
+              </li>
+              <li>Review missed or weak areas with the trainer.</li>
+              <li>Continue only to the assigned equipment line.</li>
+              <li>A passing score is not equipment authorization.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="op-form">
+          <iframe
+            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yVDe4G2ckkCADasFJP5DYqq18glZAF9Nk8Q-i60uqW1UODdKNlJSTVhMUzUwSUdHUFlGTUJCMFhEVi4u&embed=true"
+            title="TRN-004 Oat Processing Operator Qualification Knowledge Check"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <label class="op-confirm">
+          <input type="checkbox" id="opQuizConfirm">
+
+          <span>
+            I completed the TRN-004 knowledge check and understand that
+            equipment-specific practical qualification and organic-authority
+            decisions are separate.
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section id="lines" class="op-section op-section-alt">
+      <div class="op-wrap">
+        <div class="op-section-heading">
+          <div class="op-section-number">06</div>
+
+          <div>
+            <p class="op-kicker">ASSIGNED TRAINING PATH</p>
+            <h2>Expandable Equipment-Line Modules</h2>
+            <p class="op-lead">
+              <strong>Do not complete every line.</strong> Open only the
+              assigned module. Each module includes process work, organic
+              controls, stop conditions, evaluation criteria, and
+              qualification boundaries.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-module-actions">
+          <button type="button" id="closeAllLines">
+            Close All Modules
+          </button>
+        </div>
+
+        <div id="equipmentLineModules"></div>
+      </div>
+    </section>
+
+    <section id="qualification" class="op-section op-section-dark">
+      <div class="op-wrap">
+        <div class="op-section-heading op-heading-light">
+          <div class="op-section-number op-number-gold">07</div>
+
+          <div>
+            <p class="op-kicker op-kicker-light">
+              IN-PERSON EVALUATION
+            </p>
+
+            <h2>Equipment-Specific Qualification</h2>
+
+            <p class="op-lead">
+              The evaluator observes the exact equipment and records only the
+              demonstrated scope, including organic responsibilities when the
+              line handles organic product.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-qualification-flow">
+          <article>
+            <span>01</span>
+            <h3>Trainer Demonstrates</h3>
+            <p>
+              Current equipment-specific method and organic controls.
+            </p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <h3>Employee Practices</h3>
+            <p>
+              Supervised setup, changeover, startup, operation, and shutdown.
+            </p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <h3>Employee Performs</h3>
+            <p>
+              An observed run with minimal prompting.
+            </p>
+          </article>
+
+          <article>
+            <span>04</span>
+            <h3>Deviation Scenario</h3>
+            <p>
+              Independent response protecting product and organic status.
+            </p>
+          </article>
+
+          <article>
+            <span>05</span>
+            <h3>Scope Is Recorded</h3>
+            <p>
+              Exact assets, products, organic scope, restrictions, and
+              decision.
+            </p>
+          </article>
+        </div>
+
+        <div class="op-organic-competency">
+          <h3>Organic competency must include</h3>
+
+          <ol>
+            <li>
+              Scheduled product, lot, release status, and organic status.
+            </li>
+            <li>
+              Previous product and required cleaning evidence.
+            </li>
+            <li>
+              Line clearance, route, labels, containers, and segregation.
+            </li>
+            <li>
+              Identification of source material, WIP, partials, purge,
+              rework, rejects, and by-products.
+            </li>
+            <li>
+              Correct response to a simulated identity, cleaning,
+              commingling, or maintenance failure.
+            </li>
+            <li>
+              Truthful production and cleaning records.
+            </li>
+          </ol>
+        </div>
+
+        <div class="op-critical-panel">
+          <h3>Critical failures prevent qualification</h3>
+
+          <ul>
+            <li>
+              Starting with uncertain product, lot, organic status, or HOLD
+              status.
+            </li>
+            <li>
+              Starting after non-organic production without required cleaning
+              verification.
+            </li>
+            <li>
+              Backfilling cleaning evidence to justify organic startup.
+            </li>
+            <li>
+              Introducing unidentified material or rework, or allowing
+              suspected commingling to continue.
+            </li>
+            <li>
+              Using an undocumented setup, purge, substitution, route, or
+              workaround.
+            </li>
+            <li>
+              Independently restoring organic status or releasing
+              questionable product.
+            </li>
+            <li>
+              Restarting after maintenance or construction without required
+              return-to-service controls.
+            </li>
+            <li>
+              Failing to protect affected product or exceeding authorized
+              scope.
+            </li>
+          </ul>
+        </div>
+
+        <div class="op-decision-grid">
+          <div class="op-decision-qualified">
+            <strong>QUALIFIED</strong>
+            <span>
+              All requirements satisfactory for the recorded scope.
+            </span>
+          </div>
+
+          <div class="op-decision-limited">
+            <strong>QUALIFIED WITH RESTRICTION</strong>
+            <span>
+              Only the exact recorded configuration and organic scope are
+              authorized.
+            </span>
+          </div>
+
+          <div class="op-decision-progress">
+            <strong>TRAINING IN PROGRESS</strong>
+            <span>
+              Training or evaluation remains incomplete.
+            </span>
+          </div>
+
+          <div class="op-decision-no">
+            <strong>NOT QUALIFIED</strong>
+            <span>
+              Critical failure, missing instruction, or competency not
+              demonstrated.
+            </span>
+          </div>
+        </div>
+
+        <div class="op-online-end">
+          <strong>ONLINE PORTION ENDS HERE</strong>
+          <p>
+            Page completion or a passing Microsoft Forms score does not
+            authorize equipment operation or organic disposition decisions.
+          </p>
+        </div>
+
+        <div class="op-center-actions">
+          <a href="#top" class="op-button op-button-gold">
+            Return to Top
+          </a>
+
+          <a href="../" class="op-button op-button-outline">
+            Training Center
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="op-footer">
+    <div class="op-wrap">
+      <strong>TRN-004 | Oat Processing Operator Qualification</strong>
+      <p>Every Operator Protects Process and Organic Integrity</p>
+      <p>
+        Use the current controlled equipment-specific instruction. Never fill
+        a procedural, cleaning, identity, or organic-status gap from memory or
+        an undocumented workaround.
+      </p>
+    </div>
+  </footer>
+</div>
+  <script src="./js/trn-004.js"></script>
+</body>
+</html>
