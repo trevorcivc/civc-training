@@ -1441,3 +1441,11 @@ a.course-is-available:hover {
     transition: none;
   }
 }
+
+/* Hide draft-document content if an older Home copy contains it. */
+.home-draft-document,
+[data-section="draft-document"],
+#draft-document,
+#draftDocument {
+  display: none !important;
+}
