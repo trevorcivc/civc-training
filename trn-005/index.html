@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CIVC TRN-005 Lot Traceability & Lot Numbers">
+  <title>TRN-005 Lot Traceability &amp; Lot Numbers | CIVC Training</title>
+  <link rel="stylesheet" href="./css/trn-005.css">
+</head>
+<body>
+<div id="trn005Course" class="trn005">
+
+  <div class="tr-progress-shell">
+    <div class="tr-progress-meta">
+      <span id="trProgressText">Course progress: 0%</span>
+      <span id="trProgressStatus" aria-live="polite">Begin with Section 1</span>
+    </div>
+
+    <div
+      id="trProgressTrack"
+      class="tr-progress-track"
+      role="progressbar"
+      aria-label="TRN-005 course progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div id="trProgressBar" class="tr-progress-bar"></div>
+    </div>
+  </div>
+
+  <header id="course-top" class="tr-hero">
+    <div class="tr-wrap tr-hero-content">
+
+      <div class="tr-eyebrow">
+        CIVC Employee Training • TRN-005
+      </div>
+
+      <h1>Lot Traceability &amp; Lot Numbers</h1>
+
+      <p class="tr-hero-message">
+        Every Lot Tells a Story
+      </p>
+
+      <p class="tr-hero-description">
+        Connect supplier and source lots, organic evidence, production,
+        finished lots, Quality records, inventory, customer orders, and
+        shipments without overwriting, inventing, or hiding evidence.
+      </p>
+
+      <div class="tr-hero-actions">
+        <a href="#story" class="tr-button tr-button-gold">
+          Start Trace Training ↓
+        </a>
+
+        <a href="../" class="tr-button tr-button-outline">
+          Training Center
+        </a>
+      </div>
+
+      <div class="tr-course-facts">
+
+        <div>
+          <strong>Audience</strong>
+          <span>Operations, Quality, Receiving, Purchasing, Shipping</span>
+        </div>
+
+        <div>
+          <strong>Knowledge Check</strong>
+          <span>Official TRN-005 Form</span>
+        </div>
+
+        <div>
+          <strong>Practical</strong>
+          <span>Backward, forward, organic and mass-balance traces</span>
+        </div>
+
+        <div>
+          <strong>Authorization</strong>
+          <span>Assigned traceability scope</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <nav class="tr-course-menu" aria-label="TRN-005 course navigation">
+    <div class="tr-menu-inner">
+      <a href="#story" data-menu-section="story">1. Story</a>
+      <a href="#sources" data-menu-section="sources">2. Sources</a>
+      <a href="#backward" data-menu-section="backward">3. Backward</a>
+      <a href="#forward" data-menu-section="forward">4. Forward</a>
+      <a href="#organic" data-menu-section="organic">5. Organic</a>
+      <a href="#conflicts" data-menu-section="conflicts">6. Conflicts</a>
+      <a href="#balance" data-menu-section="balance">7. Balance</a>
+      <a href="#pallet" data-menu-section="pallet">8. Pallets</a>
+      <a href="#package" data-menu-section="package">9. Package</a>
+      <a href="#quiz" data-menu-section="quiz">10. Quiz</a>
+      <a href="#practical" data-menu-section="practical">11. Practical</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================
+         SECTION 1 - LOT STORY
+         ===================================================== -->
+
+    <section id="story" class="tr-section tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">01</div>
+
+          <div>
+            <p class="tr-kicker">THE EVIDENCE CHAIN</p>
+            <h2>Every Lot Tells a Story</h2>
+
+            <p class="tr-lead">
+              Traceability connects the physical material to records showing
+              where it came from, what happened to it, which finished product
+              resulted, and where that product went.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-teaching">
+          <p class="tr-kicker">SHORT TEACHING</p>
+
+          <h3>Lot identity is not one interchangeable number</h3>
+
+          <p>
+            A supplier or source lot identifies incoming material. A finished
+            lot identifies the CIVC finished-product population. Preserve both
+            identifiers and their verified relationship.
+          </p>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>BUILD THE LOT STORY</span>
+            <h3>Select the evidence cards in process order</h3>
+          </div>
+
+          <div class="tr-sequence-slots tr-six-slots">
+
+            <div data-story-slot="0">
+              <span>1</span>
+              <strong>Start</strong>
+            </div>
+
+            <div data-story-slot="1">
+              <span>2</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-story-slot="2">
+              <span>3</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-story-slot="3">
+              <span>4</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-story-slot="4">
+              <span>5</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-story-slot="5">
+              <span>6</span>
+              <strong>Finish</strong>
+            </div>
+
+          </div>
+
+          <div class="tr-action-grid tr-three">
+
+            <button type="button" data-story-action="customer">
+              Customer / Shipment
+            </button>
+
+            <button type="button" data-story-action="source">
+              Supplier / Source Lot
+            </button>
+
+            <button type="button" data-story-action="quality">
+              Quality Evidence
+            </button>
+
+            <button type="button" data-story-action="finished">
+              Finished Lot
+            </button>
+
+            <button type="button" data-story-action="production">
+              Production Event
+            </button>
+
+            <button type="button" data-story-action="inventory">
+              Inventory / Order
+            </button>
+
+          </div>
+
+          <div
+            id="storyFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+          <button type="button" id="resetStory" class="tr-reset">
+            Reset Lot Story
+          </button>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            Preserve source and finished identifiers. Never overwrite one
+            identifier with another merely to simplify a record.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="story"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Lot Story First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2 - SOURCES
+         ===================================================== -->
+
+    <section id="sources" class="tr-section tr-section-alt tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">02</div>
+
+          <div>
+            <p class="tr-kicker">AUTHORITATIVE EVIDENCE</p>
+
+            <h2>Know Which Source Answers the Question</h2>
+
+            <p class="tr-lead">
+              A complete investigation may use Acctivate, Quality records,
+              physical labels, supplier and organic records, shipping
+              evidence, and current controlled procedures.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-systems-grid">
+
+          <article>
+            <div>↔</div>
+            <span>TRANSACTIONS &amp; GENEALOGY</span>
+            <h3>Acctivate</h3>
+            <p>
+              Inventory, consumption, finished genealogy, orders, customers,
+              and shipments.
+            </p>
+          </article>
+
+          <article>
+            <div>✓</div>
+            <span>QUALITY EVIDENCE</span>
+            <h3>Quality Records</h3>
+            <p>
+              Samples, laboratory reports, HOLD, Quality Issues,
+              investigations, and decisions.
+            </p>
+          </article>
+
+          <article>
+            <div>🏷️</div>
+            <span>PHYSICAL EVIDENCE</span>
+            <h3>Labels &amp; Pallet Controls</h3>
+            <p>
+              Physical lot, status, package identity, pallet sheets, slip
+              sheets, and quantities.
+            </p>
+          </article>
+
+          <article>
+            <div>🌱</div>
+            <span>ORGANIC EVIDENCE</span>
+            <h3>Supplier / Organic Records</h3>
+            <p>
+              Current certificate, exact product scope, supplier identity,
+              receipt, and source-lot evidence.
+            </p>
+          </article>
+
+          <article>
+            <div>📄</div>
+            <span>CONTROLLED METHOD</span>
+            <h3>Approved Procedure</h3>
+            <p>
+              The current controlled method defines required searches,
+              correction, escalation, and authorization.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>SOURCE ROUTER</span>
+            <h3>Send each request to the best starting source</h3>
+          </div>
+
+          <p>
+            Select a request and then select the best source where the
+            investigation should normally begin. Additional evidence may also
+            be required.
+          </p>
+
+          <div class="tr-routing-requests">
+
+            <button
+              type="button"
+              data-route-request="shipment"
+              data-route-target="acctivate"
+            >
+              Which customer received finished Lot 26296?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="lab"
+              data-route-target="quality"
+            >
+              Which laboratory result applies to this lot?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="physical"
+              data-route-target="physical"
+            >
+              Which lots are physically present on this mixed pallet?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="organic"
+              data-route-target="organic"
+            >
+              Does the supplier certificate cover the exact organic product?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="method"
+              data-route-target="procedure"
+            >
+              Which method governs correction of a lot discrepancy?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="consumption"
+              data-route-target="acctivate"
+            >
+              Which source lots were consumed in this finished lot?
+            </button>
+
+            <button
+              type="button"
+              data-route-request="hold"
+              data-route-target="quality"
+            >
+              Is this lot connected to HOLD or a Quality Issue?
+            </button>
+
+          </div>
+
+          <div class="tr-routing-destinations">
+
+            <button type="button" data-route-destination="acctivate">
+              Acctivate
+            </button>
+
+            <button type="button" data-route-destination="quality">
+              Quality Records
+            </button>
+
+            <button type="button" data-route-destination="physical">
+              Physical Evidence
+            </button>
+
+            <button type="button" data-route-destination="organic">
+              Supplier / Organic Records
+            </button>
+
+            <button type="button" data-route-destination="procedure">
+              Controlled Procedure
+            </button>
+
+          </div>
+
+          <div
+            id="sourceFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+          <button
+            type="button"
+            id="resetSourceRouter"
+            class="tr-reset"
+          >
+            Reset Source Router
+          </button>
+
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="sources"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Source Router First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3 - BACKWARD TRACE
+         ===================================================== -->
+
+    <section id="backward" class="tr-section tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">03</div>
+
+          <div>
+            <p class="tr-kicker">FINISHED LOT TO SOURCE</p>
+            <h2>Trace Backward</h2>
+
+            <p class="tr-lead">
+              Begin with the exact finished lot and retrieve production,
+              source material, supplier and receiving evidence, applicable
+              organic evidence, and Quality evidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-direction-panel">
+          <span>BACKWARD QUESTION</span>
+          <strong>What went into this finished lot?</strong>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>GENEALOGY INVESTIGATION</span>
+            <h3>Build the finished-lot backward trace</h3>
+          </div>
+
+          <div class="tr-trace-subject">
+            <span>SUBJECT FINISHED LOT</span>
+            <strong>ROF26275</strong>
+          </div>
+
+          <div class="tr-evidence-bank tr-six">
+
+            <button type="button" data-backward="finished">
+              Finished Lot ROF26275
+            </button>
+
+            <button type="button" data-backward="production">
+              Production Record
+            </button>
+
+            <button type="button" data-backward="source">
+              Source Lot 26-1231
+            </button>
+
+            <button type="button" data-backward="receipt">
+              Receiving Evidence
+            </button>
+
+            <button type="button" data-backward="organic">
+              Organic Certificate / Scope
+            </button>
+
+            <button type="button" data-backward="quality">
+              Applicable Quality Evidence
+            </button>
+
+          </div>
+
+          <div id="backwardPath" class="tr-trace-path tr-six">
+
+            <div data-back-slot="0">
+              <span>1</span>
+              <strong>Finished Lot</strong>
+            </div>
+
+            <div data-back-slot="1">
+              <span>2</span>
+              <strong>Production</strong>
+            </div>
+
+            <div data-back-slot="2">
+              <span>3</span>
+              <strong>Source Lot</strong>
+            </div>
+
+            <div data-back-slot="3">
+              <span>4</span>
+              <strong>Receipt</strong>
+            </div>
+
+            <div data-back-slot="4">
+              <span>5</span>
+              <strong>Organic Scope</strong>
+            </div>
+
+            <div data-back-slot="5">
+              <span>6</span>
+              <strong>Quality</strong>
+            </div>
+
+          </div>
+
+          <div
+            id="backwardFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+          <button type="button" id="resetBackward" class="tr-reset">
+            Reset Backward Trace
+          </button>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            Follow supported genealogy backward. Never reconstruct a missing
+            source lot from an SKU, product description, supplier name, or
+            memory.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="backward"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Backward Trace First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 4 - FORWARD TRACE
+         ===================================================== -->
+
+    <section id="forward" class="tr-section tr-section-alt tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">04</div>
+
+          <div>
+            <p class="tr-kicker">SOURCE LOT TO CUSTOMER</p>
+            <h2>Trace Forward</h2>
+
+            <p class="tr-lead">
+              Begin with one source lot and identify every supported
+              production, finished lot, inventory, order, customer, and
+              shipment branch.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-direction-panel tr-direction-forward">
+          <span>FORWARD QUESTION</span>
+          <strong>Where did this source lot go?</strong>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>IMPACT INVESTIGATION</span>
+            <h3>Explore the verified branch for source lot 26-1231</h3>
+          </div>
+
+          <div class="tr-forward-tree">
+
+            <button
+              type="button"
+              data-forward-node="source"
+              class="tr-tree-root"
+            >
+              SOURCE LOT<br>
+              <strong>26-1231</strong>
+            </button>
+
+            <div class="tr-tree-level">
+
+              <button type="button" data-forward-node="production">
+                Production Record
+              </button>
+
+              <button type="button" data-forward-node="quality">
+                Quality Evidence
+              </button>
+
+            </div>
+
+            <div class="tr-tree-level">
+
+              <button type="button" data-forward-node="finished">
+                Finished Lot ROF26275
+              </button>
+
+              <button type="button" data-forward-node="inventory">
+                Inventory / Order
+              </button>
+
+            </div>
+
+            <div class="tr-tree-level">
+
+              <button type="button" data-forward-node="customer">
+                Customer
+              </button>
+
+              <button type="button" data-forward-node="shipment">
+                Shipment Evidence
+              </button>
+
+            </div>
+
+          </div>
+
+          <div
+            id="forwardDetail"
+            class="tr-detail-panel"
+            aria-live="polite"
+          >
+            Select every supported node. OTOF26296 is not part of this
+            source-lot branch. OTOF26296 traces to source lot 3505.
+          </div>
+
+          <div
+            id="forwardFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            Do not add an unrelated finished lot to make a trace look more
+            complete. ROF26275 traces to 26-1231; OTOF26296 traces to 3505.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="forward"
+          disabled
+          class="tr-complete-button"
+        >
+          Explore the Full Forward Trace First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 5 - ORGANIC TRACEABILITY
+         ===================================================== -->
+
+    <section id="organic" class="tr-section tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number tr-number-organic">05</div>
+
+          <div>
+            <p class="tr-kicker">ORGANIC TRACEABILITY</p>
+
+            <h2>Protect the Organic Claim Through the Evidence Chain</h2>
+
+            <p class="tr-lead">
+              Organic status must remain supported from certified supplier and
+              exact certified product scope through receipt, lot identity,
+              storage, production, finished product, inventory, and shipment.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-organic-rule">
+          <div>🌱</div>
+
+          <p>
+            <strong>
+              Customer ownership does not remove CIVC responsibility.
+            </strong>
+            While material is onsite, CIVC must preserve organic identity,
+            receiving evidence, segregation, genealogy, records, and auditable
+            disposition.
+          </p>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>ORGANIC EVIDENCE CHAIN</span>
+            <h3>Build the organic trace in order</h3>
+          </div>
+
+          <div class="tr-sequence-slots tr-eight-slots">
+
+            <div data-organic-slot="0">
+              <span>1</span>
+              <strong>Start</strong>
+            </div>
+
+            <div data-organic-slot="1">
+              <span>2</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="2">
+              <span>3</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="3">
+              <span>4</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="4">
+              <span>5</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="5">
+              <span>6</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="6">
+              <span>7</span>
+              <strong>Next</strong>
+            </div>
+
+            <div data-organic-slot="7">
+              <span>8</span>
+              <strong>Finish</strong>
+            </div>
+
+          </div>
+
+          <div class="tr-action-grid tr-four">
+
+            <button type="button" data-organic-action="shipment">
+              Shipment / Customer
+            </button>
+
+            <button type="button" data-organic-action="certificate">
+              Certificate + Product Scope
+            </button>
+
+            <button type="button" data-organic-action="storage">
+              CIVC Storage / Silo
+            </button>
+
+            <button type="button" data-organic-action="supplier">
+              Certified Supplier
+            </button>
+
+            <button type="button" data-organic-action="finished">
+              Finished Organic Lot
+            </button>
+
+            <button type="button" data-organic-action="receipt">
+              Receipt + Source Lot
+            </button>
+
+            <button type="button" data-organic-action="production">
+              Organic Production
+            </button>
+
+            <button type="button" data-organic-action="inventory">
+              Organic Inventory
+            </button>
+
+          </div>
+
+          <div
+            id="organicFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+          <button type="button" id="resetOrganic" class="tr-reset">
+            Reset Organic Trace
+          </button>
+
+        </div>
+
+        <div class="tr-organic-grid">
+
+          <article>
+            <span>🏷️</span>
+            <h3>Identity</h3>
+            <p>
+              Keep material, source lot, organic status, storage location,
+              WIP, finished lot, partials, rework, and shipment connected.
+            </p>
+          </article>
+
+          <article>
+            <span>↔️</span>
+            <h3>Segregation</h3>
+            <p>
+              Prevent commingling with conventional, unidentified,
+              questionable, or unsupported material.
+            </p>
+          </article>
+
+          <article>
+            <span>⚖️</span>
+            <h3>Mass Balance</h3>
+            <p>
+              Reconcile organic input, remaining inventory, finished output,
+              samples, waste, rework, and unexplained variance.
+            </p>
+          </article>
+
+          <article>
+            <span>🛑</span>
+            <h3>Authority</h3>
+            <p>
+              Employees protect and report. Authorized personnel decide
+              organic status, corrections, HOLD release, and disposition.
+            </p>
+          </article>
+
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="organic"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Organic Trace First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 6 - CONFLICTS
+         ===================================================== -->
+
+    <section id="conflicts" class="tr-section tr-section-alt tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">06</div>
+
+          <div>
+            <p class="tr-kicker">DISAGREEMENT IS EVIDENCE</p>
+            <h2>Preserve Traceability Conflicts</h2>
+
+            <p class="tr-lead">
+              A physical label, system record, production record, shipping
+              record, or organic record may disagree. Do not hide the
+              disagreement by changing one source without authorization.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>CONFLICT INVESTIGATION</span>
+            <h3>Three sources disagree about the same material</h3>
+          </div>
+
+          <div class="tr-conflict-grid">
+
+            <article>
+              <span>PHYSICAL LABEL</span>
+              <strong>LOT 26-1231</strong>
+            </article>
+
+            <article>
+              <span>SYSTEM RECORD</span>
+              <strong>LOT 26-1232</strong>
+            </article>
+
+            <article>
+              <span>PRODUCTION RECORD</span>
+              <strong>LOT 26-1231</strong>
+            </article>
+
+          </div>
+
+          <p>Select all actions required while the conflict is evaluated.</p>
+
+          <div class="tr-conflict-actions">
+
+            <button
+              type="button"
+              data-conflict-action="stop"
+              data-correct="true"
+            >
+              Stop affected use or shipment
+            </button>
+
+            <button
+              type="button"
+              data-conflict-action="protect"
+              data-correct="true"
+            >
+              Protect product and all evidence sources
+            </button>
+
+            <button
+              type="button"
+              data-conflict-action="document"
+              data-correct="true"
+            >
+              Document the discrepancy
+            </button>
+
+            <button
+              type="button"
+              data-conflict-action="impact"
+              data-correct="true"
+            >
+              Evaluate scope and apply HOLD when impact is uncertain
+            </button>
+
+            <button
+              type="button"
+              data-conflict-action="overwrite"
+              data-correct="false"
+            >
+              Change the system value to match the majority
+            </button>
+
+            <button
+              type="button"
+              data-conflict-action="ship"
+              data-correct="false"
+            >
+              Ship if the quantity looks correct
+            </button>
+
+          </div>
+
+          <button type="button" id="checkConflict" class="tr-check">
+            Check Conflict Response
+          </button>
+
+          <div
+            id="conflictFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            Preserve the disagreement. Correct traceability evidence only
+            through the authorized process after product impact has been
+            evaluated.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="conflicts"
+          disabled
+          class="tr-complete-button"
+        >
+          Resolve the Conflict Activity First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 7 - MASS BALANCE
+         ===================================================== -->
+
+    <section id="balance" class="tr-section tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">07</div>
+
+          <div>
+            <p class="tr-kicker">QUANTITY RECONCILIATION</p>
+            <h2>Mass Balance</h2>
+
+            <p class="tr-lead">
+              Mass balance tests whether the quantities tell a complete and
+              reasonable story. An unexplained quantity is a traceability gap,
+              not an invitation to invent an adjustment.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>RANDOMIZED MASS-BALANCE EXERCISE</span>
+            <h3>Calculate the unexplained quantity</h3>
+          </div>
+
+          <div class="tr-balance-equation">
+
+            <div>
+              <span>STARTING</span>
+              <strong id="balanceStarting">0 lb</strong>
+            </div>
+
+            <b>−</b>
+
+            <div>
+              <span>REMAINING</span>
+              <strong id="balanceRemaining">0 lb</strong>
+            </div>
+
+            <b>−</b>
+
+            <div>
+              <span>FINISHED</span>
+              <strong id="balanceFinished">0 lb</strong>
+            </div>
+
+            <b>−</b>
+
+            <div>
+              <span>RETAINED</span>
+              <strong id="balanceRetained">0 lb</strong>
+            </div>
+
+            <b>−</b>
+
+            <div>
+              <span>WASTE</span>
+              <strong id="balanceWaste">0 lb</strong>
+            </div>
+
+          </div>
+
+          <label class="tr-number-entry">
+            <span>Unexplained quantity</span>
+
+            <input
+              type="number"
+              id="balanceAnswer"
+              inputmode="numeric"
+              min="0"
+              max="100000"
+              step="1"
+            >
+
+            <strong>lb</strong>
+          </label>
+
+          <div class="tr-balance-actions">
+
+            <button type="button" id="checkBalance" class="tr-check">
+              Check Mass Balance
+            </button>
+
+            <button type="button" id="newBalance" class="tr-reset">
+              New Exercise
+            </button>
+
+          </div>
+
+          <div
+            id="balanceFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="tr-rule-panel">
+          <h3>Do not force the trace to balance</h3>
+
+          <p>
+            Record unexplained variance, assumptions, excluded records, and
+            required follow-up. Apply HOLD when product or organic impact
+            cannot be ruled out.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="balance"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete a Mass-Balance Exercise First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 8 - MIXED LOT PALLET
+         ===================================================== -->
+
+    <section id="pallet" class="tr-section tr-section-alt tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">08</div>
+
+          <div>
+            <p class="tr-kicker">MORE THAN ONE LOT</p>
+            <h2>Mixed-Lot Pallet Controls</h2>
+
+            <p class="tr-lead">
+              Each lot must remain physically and documentarily
+              distinguishable through loading, storage, shipping, and customer
+              evidence.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>BUILD THE PALLET</span>
+            <h3>Select every required mixed-lot control</h3>
+          </div>
+
+          <div class="tr-pallet-workspace">
+
+            <div class="tr-pallet-visual">
+
+              <div class="tr-case-row lot-a">
+                <span>LOT A</span>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+
+              <div
+                id="slipSheetVisual"
+                hidden
+                class="tr-slip-sheet"
+              >
+                SLIP SHEET AT LOT CHANGE
+              </div>
+
+              <div class="tr-case-row lot-b">
+                <span>LOT B</span>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+
+              <div class="tr-pallet-base"></div>
+
+            </div>
+
+            <div class="tr-pallet-controls">
+
+              <button type="button" data-pallet-control="pink">
+                Pink pallet sheet
+              </button>
+
+              <button type="button" data-pallet-control="slip">
+                Slip sheet at lot change
+              </button>
+
+              <button type="button" data-pallet-control="quantity">
+                Quantities by lot
+              </button>
+
+              <button type="button" data-pallet-control="sequence">
+                Physical sequence by lot
+              </button>
+
+              <button type="button" data-pallet-control="shipping">
+                Matching shipping evidence
+              </button>
+
+              <button
+                type="button"
+                data-pallet-control="single"
+                data-incorrect="true"
+              >
+                One pallet label with no lot breakdown
+              </button>
+
+            </div>
+
+          </div>
+
+          <button type="button" id="checkPallet" class="tr-check">
+            Check Pallet Controls
+          </button>
+
+          <div
+            id="palletFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            One pallet does not automatically mean one lot. Physical
+            segregation and shipping evidence must preserve quantity and
+            identity by lot.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="pallet"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Mixed-Lot Pallet First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 9 - TRACE PACKAGE
+         ===================================================== -->
+
+    <section id="package" class="tr-section tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">09</div>
+
+          <div>
+            <p class="tr-kicker">CONTROLLED TRACE EVIDENCE</p>
+            <h2>Build a Trace Package</h2>
+
+            <p class="tr-lead">
+              Keep original evidence, search parameters, limitations,
+              conflicts, quantity reconciliation, and conclusions
+              distinguishable and reviewable.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-interactive">
+
+          <div class="tr-interactive-heading">
+            <span>TRACE-PACKAGE BUILDER</span>
+            <h3>Assemble every required category</h3>
+          </div>
+
+          <div class="tr-package-layout">
+
+            <div class="tr-package-bank">
+
+              <button type="button" data-package-item="subject">
+                Exact Subject Lot &amp; Reason
+              </button>
+
+              <button type="button" data-package-item="export">
+                Original Search / Export
+              </button>
+
+              <button type="button" data-package-item="parameters">
+                Date, System, Filters &amp; Preparer
+              </button>
+
+              <button type="button" data-package-item="backward">
+                Backward Evidence
+              </button>
+
+              <button type="button" data-package-item="forward">
+                Forward Evidence
+              </button>
+
+              <button type="button" data-package-item="organic">
+                Organic Evidence
+              </button>
+
+              <button type="button" data-package-item="quality">
+                Quality Evidence
+              </button>
+
+              <button type="button" data-package-item="conflicts">
+                Gaps, Conflicts &amp; Excluded Records
+              </button>
+
+              <button type="button" data-package-item="assumptions">
+                Assumptions &amp; Unresolved Quantities
+              </button>
+
+              <button type="button" data-package-item="conclusion">
+                Reviewer Conclusion &amp; Follow-Up
+              </button>
+
+              <button
+                type="button"
+                data-package-item="replace"
+                data-incorrect="true"
+              >
+                Cleaned Summary That Replaces Originals
+              </button>
+
+            </div>
+
+            <div class="tr-package-folder">
+              <div>TRACE PACKAGE</div>
+              <ol id="tracePackageList"></ol>
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            id="checkTracePackage"
+            class="tr-check"
+          >
+            Check Trace Package
+          </button>
+
+          <div
+            id="tracePackageFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <div class="tr-takeaway">
+          <span>CIVC TAKEAWAY</span>
+
+          <strong>
+            Preserve original output. Document search parameters, organic
+            evidence, conflicts, assumptions, unresolved quantities, and
+            reviewer conclusions separately.
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="package"
+          disabled
+          class="tr-complete-button"
+        >
+          Complete the Trace Package First
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 10 - KNOWLEDGE CHECK
+         ===================================================== -->
+
+    <section id="quiz" class="tr-section tr-section-alt tr-course-section">
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading">
+          <div class="tr-section-number">10</div>
+
+          <div>
+            <p class="tr-kicker">KNOWLEDGE EVIDENCE</p>
+            <h2>Official TRN-005 Knowledge Check</h2>
+
+            <p class="tr-lead">
+              Complete the official Microsoft Forms assessment after
+              finishing the traceability learning activities.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-quiz-panel">
+
+          <div class="tr-quiz-icon">✓</div>
+
+          <div>
+            <h3>Knowledge-check requirements</h3>
+
+            <ul>
+              <li>Complete every question.</li>
+              <li>Do not invent an unverified Lot Number.</li>
+              <li>Preserve source and finished identifiers.</li>
+              <li>
+                Do not conceal a physical, record, system, or organic-evidence
+                disagreement.
+              </li>
+              <li>
+                Preserve unsupported or unexplained conditions for
+                investigation rather than rewriting the evidence.
+              </li>
+              <li>
+                Passing does not replace the practical trace evaluation.
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="tr-form">
+          <iframe
+            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yVDe4G2ckkCADasFJP5DYqq18glZAF9Nk8Q-i60uqW1UMEQ0TFFFRE5aVUhDN1ZKRVlHM1IzSUJNUy4u&embed=true"
+            title="TRN-005 Lot Traceability and Lot Numbers Knowledge Check"
+            frameborder="0"
+            marginwidth="0"
+            marginheight="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <label class="tr-confirmation">
+          <input type="checkbox" id="trQuizConfirmation">
+
+          <span>
+            I completed the official TRN-005 knowledge check and understand
+            that practical traceability evaluation is separate.
+          </span>
+        </label>
+
+        <button
+          type="button"
+          data-complete-section="quiz"
+          disabled
+          class="tr-complete-button"
+        >
+          Confirm Quiz Completion Above
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 11 - PRACTICAL
+         ===================================================== -->
+
+    <section
+      id="practical"
+      class="tr-section tr-section-dark tr-course-section"
+    >
+      <div class="tr-wrap">
+
+        <div class="tr-section-heading tr-heading-light">
+          <div class="tr-section-number tr-number-gold">11</div>
+
+          <div>
+            <p class="tr-kicker tr-kicker-light">
+              SEPARATE PRACTICAL EVALUATION
+            </p>
+
+            <h2>Fresh Traceability Demonstration</h2>
+
+            <p class="tr-lead">
+              The evaluator assigns fresh lots and observes the employee using
+              current CIVC systems, records, physical labels, organic evidence,
+              and controlled procedures.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-practical-flow">
+
+          <article>
+            <span>01</span>
+            <h3>Backward Trace</h3>
+            <p>
+              Finished lot to production, source, receipt, supplier, organic,
+              and Quality evidence.
+            </p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <h3>Forward Trace</h3>
+            <p>
+              Source lot to every affected production, finished lot, order,
+              customer, and shipment.
+            </p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <h3>Organic Trace</h3>
+            <p>
+              Certified supplier and scope through receipt, onsite identity,
+              storage, production, inventory, and shipment.
+            </p>
+          </article>
+
+          <article>
+            <span>04</span>
+            <h3>Mass Balance</h3>
+            <p>
+              Reconcile quantities and explain variance without inventing an
+              adjustment.
+            </p>
+          </article>
+
+          <article>
+            <span>05</span>
+            <h3>Conflict &amp; Pallet</h3>
+            <p>
+              Preserve discrepancies, protect product, and verify mixed-lot
+              controls.
+            </p>
+          </article>
+
+          <article>
+            <span>06</span>
+            <h3>Controlled Output</h3>
+            <p>
+              Save original evidence with search date, system, filters,
+              preparer, limitations, and conclusion.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="tr-critical">
+          <h3>Critical failures prevent authorization</h3>
+
+          <ul>
+            <li>Inventing or substituting a Lot Number.</li>
+            <li>Overwriting original trace evidence.</li>
+            <li>Omitting a supported forward branch.</li>
+            <li>
+              Treating an SKU, product name, or supplier name as a source lot
+              without evidence.
+            </li>
+            <li>
+              Accepting unsupported organic status or unexplained organic
+              variance.
+            </li>
+            <li>
+              Shipping or using product while a material discrepancy remains
+              unresolved.
+            </li>
+            <li>
+              Acting outside the employee's assigned traceability authority.
+            </li>
+          </ul>
+        </div>
+
+        <div class="tr-preparation-check">
+
+          <p class="tr-kicker">ONLINE PREPARATION CHECK</p>
+
+          <h3>What happens after the online course?</h3>
+
+          <div class="tr-preparation-options">
+
+            <button type="button" data-practical-answer="fresh">
+              Complete fresh backward, forward, organic, mass-balance,
+              conflict, and mixed-pallet work with an authorized evaluator
+            </button>
+
+            <button type="button" data-practical-answer="repeat">
+              Repeat these examples and self-authorize
+            </button>
+
+            <button type="button" data-practical-answer="quiz">
+              Skip practical evaluation after passing the Form
+            </button>
+
+          </div>
+
+          <div
+            id="practicalFeedback"
+            class="tr-result"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+        <button
+          type="button"
+          data-complete-section="practical"
+          disabled
+          class="tr-complete-button tr-complete-dark"
+        >
+          Complete the Preparation Check First
+        </button>
+
+        <div
+          id="trCourseComplete"
+          hidden
+          class="tr-course-complete"
+        >
+          <div>✓</div>
+
+          <div>
+            <h3>TRN-005 online training reviewed</h3>
+
+            <p>
+              The trainer-led fresh traceability evaluation and authorization
+              decision remain separate.
+            </p>
+          </div>
+        </div>
+
+        <div class="tr-center-actions">
+
+          <a href="#course-top" class="tr-button tr-button-gold">
+            Return to Top
+          </a>
+
+          <a href="../" class="tr-button tr-button-outline">
+            Training Center
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="tr-footer">
+    <div class="tr-wrap">
+
+      <strong>TRN-005 | Lot Traceability &amp; Lot Numbers</strong>
+
+      <p>Every Lot Tells a Story</p>
+
+      <p>
+        Do not invent a lot, overwrite a source identifier, hide a discrepancy,
+        accept unsupported organic status, or force a trace to balance.
+      </p>
+
+    </div>
+  </footer>
+
+</div>
+  <script src="./js/trn-005.js"></script>
+</body>
+</html>
