@@ -6,6 +6,10 @@
   <meta name="description" content="CIVC Employee Training Center">
   <title>CIVC Training Center</title>
   <link rel="stylesheet" href="./css/training.css">
+<style>
+/* Colleen feedback: homepage enhancements */
+.civc-feedback-section{padding:3rem 1rem;background:#f1f6f4;color:#17352d}.civc-feedback-inner{max-width:1050px;margin:auto}.civc-feedback-section h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.3rem 0 1rem}.civc-feedback-section p{line-height:1.6}.civc-term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.civc-term-card{background:white;border:1px solid #c9d8d1;border-radius:14px;padding:1rem;box-shadow:0 2px 9px #1232}.civc-term-card h3{margin:0 0 .4rem}.civc-term-card label,.civc-read-label{display:flex;align-items:center;gap:.6rem;font-weight:650;margin-top:1rem;cursor:pointer}.civc-term-card input,.civc-read-label input{width:1.2rem;height:1.2rem;accent-color:#176b50}.civc-progress{padding:.9rem 1rem;background:#e0eee8;border-radius:10px;margin:1rem 0}.civc-progress progress{display:block;width:100%;height:14px;accent-color:#176b50;margin-top:.5rem}.civc-question-form{background:white;padding:1.3rem;border-radius:14px;border:1px solid #c9d8d1;max-width:700px}.civc-question-form label{display:block;font-weight:650;margin:.8rem 0 .3rem}.civc-question-form input,.civc-question-form select,.civc-question-form textarea{display:block;width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #81998f;border-radius:7px;font:inherit}.civc-question-form button{margin-top:1rem;padding:.8rem 1.2rem;background:#155a45;color:white;border:0;border-radius:8px;cursor:pointer;font-weight:700}.civc-feedback-section :focus-visible{outline:3px solid #d89d25;outline-offset:3px}.civc-small{font-size:.9rem}.civc-reading{border-top:1px solid #d4e0d9;padding-top:1rem;margin-top:1rem}
+</style>
 </head>
 <body>
 <div id="civcHome" class="civc-home">
@@ -1900,7 +1904,26 @@
 
     </section>
 
-  </main>
+<section id="terms-we-use" class="civc-feedback-section" aria-labelledby="terms-title"><div class="civc-feedback-inner">
+<p class="home-kicker">BEFORE YOU START</p><h2 id="terms-title">Terms We Use at CIVC</h2>
+<p>These words come up throughout training and on the production floor. Read each definition and check it off when you're ready. This is a learning aid, not a graded test or a qualification record.</p>
+<div class="civc-progress"><strong id="civcProgressText" aria-live="polite">0 of 8 terms reviewed</strong><progress id="civcProgress" value="0" max="8">0%</progress></div>
+<div class="civc-term-grid">
+<article class="civc-term-card"><h3>WIP</h3><p>Work in process: material that has started processing but is not yet a finished product.</p><label><input type="checkbox" data-civc-term="wip"> I read this</label></article>
+<article class="civc-term-card"><h3>Segregate</h3><p>Keep material physically separate and clearly identified so it cannot be mixed or used by mistake.</p><label><input type="checkbox" data-civc-term="segregate"> I read this</label></article>
+<article class="civc-term-card"><h3>Lot</h3><p>An identified quantity of material or product that can be traced through receiving, processing, storage and shipment.</p><label><input type="checkbox" data-civc-term="lot"> I read this</label></article>
+<article class="civc-term-card"><h3>Certification</h3><p>Formal confirmation by an authorized certification body that a defined operation or product meets applicable requirements. Check the specific scope and current status.</p><label><input type="checkbox" data-civc-term="certification"> I read this</label></article>
+<article class="civc-term-card"><h3>HOLD</h3><p>A controlled status that prevents use or shipment until an authorized decision is documented.</p><label><input type="checkbox" data-civc-term="hold"> I read this</label></article>
+<article class="civc-term-card"><h3>COA</h3><p>Certificate of Analysis: a document reporting specified test results for identified material or product.</p><label><input type="checkbox" data-civc-term="coa"> I read this</label></article>
+<article class="civc-term-card"><h3>GMP</h3><p>Good Manufacturing Practices: everyday hygiene, handling and facility practices that help keep food safe.</p><label><input type="checkbox" data-civc-term="gmp"> I read this</label></article>
+<article class="civc-term-card"><h3>CAPA</h3><p>Corrective and Preventive Action: a documented process to address a problem, investigate its cause and reduce recurrence.</p><label><input type="checkbox" data-civc-term="capa"> I read this</label></article>
+</div><div class="civc-reading"><label class="civc-read-label"><input type="checkbox" data-civc-read="intro"> I read the training introduction and understand that online completion alone does not authorize independent work.</label></div>
+<p class="civc-small">Checkmarks are saved in this browser on this device only. They are not official training records.</p>
+</div></section>
+<section id="training-questions" class="civc-feedback-section" aria-labelledby="questions-title" style="background:#e7efeb"><div class="civc-feedback-inner"><p class="home-kicker">HELP US IMPROVE</p><h2 id="questions-title">Questions or Comments?</h2><p>If something is confusing, tell us while it's fresh. This opens an email draft in your device's email app. It does not automatically send or save your message.</p>
+<form id="civcQuestionForm" class="civc-question-form"><label for="civcName">Your name (optional)</label><input id="civcName" maxlength="100" autocomplete="name"><label for="civcCourse">Course or topic</label><select id="civcCourse"><option value="General website feedback">General website feedback</option><option>TRN-001</option><option>TRN-002</option><option>TRN-003</option><option>TRN-004</option><option>TRN-005</option><option>TRN-006</option><option>TRN-007</option><option>TRN-008</option><option>TRN-009</option><option>TRN-010</option><option>TRN-011</option></select><label for="civcQuestion">What is your question or suggestion?</label><textarea id="civcQuestion" rows="5" maxlength="2500" required placeholder="Tell us which part was confusing or what we could improve."></textarea><button type="submit">Prepare email</button><p id="civcQuestionStatus" role="status" class="civc-small"></p></form>
+<p class="civc-small">For an immediate food-safety concern, stop, protect affected product and report directly to your supervisor or Quality. Do not rely on this form for urgent reporting.</p></div></section>
+    </main>
 
   <!-- =====================================================
        FOOTER
@@ -1934,5 +1957,14 @@
 
 </div>
   <script src="./js/training.js"></script>
-</body>
+<script>
+(function(){
+const boxes=[...document.querySelectorAll('[data-civc-term], [data-civc-read]')];
+boxes.forEach(box=>{const key='civc-training-v1-'+(box.dataset.civcTerm||box.dataset.civcRead);try{box.checked=localStorage.getItem(key)==='yes'}catch(e){}box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'yes':'no')}catch(e){}update()})});
+function update(){const terms=boxes.filter(b=>b.dataset.civcTerm);const count=terms.filter(b=>b.checked).length;const text=document.getElementById('civcProgressText'),bar=document.getElementById('civcProgress');if(text)text.textContent=count+' of '+terms.length+' terms reviewed';if(bar){bar.max=terms.length;bar.value=count}}
+update();
+const form=document.getElementById('civcQuestionForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();const question=document.getElementById('civcQuestion').value.trim(),name=document.getElementById('civcName').value.trim(),course=document.getElementById('civcCourse').value,status=document.getElementById('civcQuestionStatus');if(!question){status.textContent='Please enter a question or comment.';return}const subject='CIVC Training Feedback: '+course,body='Name: '+(name||'Not provided')+'\nCourse/topic: '+course+'\n\n'+question;status.textContent='Your email app should open. Review the draft, enter the training contact recipient, and press Send. Nothing has been submitted yet.';window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
+})();
+</script>
+  </body>
 </html>
