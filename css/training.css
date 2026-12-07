@@ -1453,3 +1453,69 @@ a.course-is-available:hover {
 /* Current GitHub course library: TRN-001 through TRN-010 */
 .course-tile[href]{text-decoration:none;color:inherit}
 @media(max-width:650px){.course-grid{grid-template-columns:minmax(0,1fr)!important}.course-tile{min-width:0;overflow-wrap:anywhere}}
+
+/* CIVC Training Center: compact mobile home, reliable touch targets, feedback drawer */
+.civc-home a,.civc-home button,.civc-home input,.civc-home label,.civc-home summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(23,107,135,.2)}
+.civc-home a:focus-visible,.civc-home button:focus-visible,.civc-home summary:focus-visible{outline:3px solid #e7aa31;outline-offset:3px}
+.home-mobile-jumps{display:none}.home-feedback-drawer{max-width:900px;margin:14px 0;padding:12px;border:1px solid #aacbd1;border-radius:12px;background:white}.home-feedback-drawer summary{cursor:pointer;min-height:48px;padding:12px;color:#12324a;font-weight:850}.home-feedback-drawer iframe{display:block;width:100%;max-width:100%;height:720px;border:0}.civc-home #civcQuestionForm[hidden]{display:none!important}
+@media(max-width:680px){
+.home-mobile-jumps{display:flex;position:sticky;top:0;z-index:60;gap:8px;overflow-x:auto;padding:9px 4%;background:#e8f4f8;box-shadow:0 3px 9px #12324a20;scrollbar-width:thin}
+.home-mobile-jumps a{display:inline-flex;align-items:center;flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid #b2d1d9;background:#fff;color:#12324a;text-decoration:none;font-weight:800;font-size:.88rem;white-space:nowrap}
+.civc-home .home-hero{min-height:0!important;background-position:center!important}
+.civc-home .home-hero-content{padding:28px 0!important}
+.civc-home .home-hero h1{font-size:clamp(2.2rem,10vw,3.4rem)!important;line-height:1.04!important}
+.civc-home .home-tagline{font-size:1.15rem!important;margin:12px 0 6px!important}
+.civc-home .home-intro{font-size:.98rem!important;line-height:1.45!important;margin-bottom:12px!important}
+.civc-home .home-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin-top:14px!important}
+.civc-home .home-btn{min-height:50px;padding:10px!important;font-size:.87rem;text-align:center}
+.civc-home .home-program-pillars{margin-top:14px!important;gap:5px!important}
+.civc-home .home-pillar{padding:5px 8px!important;font-size:.72rem!important}
+.civc-home .home-section{padding:25px 0!important;scroll-margin-top:66px!important}
+.civc-home .home-section-heading,.civc-home .home-numbered-heading{margin-bottom:14px!important}
+.civc-home .home-section-heading h2,.civc-home .home-numbered-heading h2{font-size:clamp(1.55rem,7vw,2.15rem)!important}
+.civc-home .home-numbered-heading{grid-template-columns:40px minmax(0,1fr)!important;gap:9px!important}
+.civc-home .home-heading-number{width:38px!important;height:38px!important;font-size:.85rem!important}
+.civc-home .available-course-grid,.civc-home .path-grid,.civc-home .course-library{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.civc-home .available-course-card,.civc-home .path-card,.civc-home .course-tile{grid-column:auto!important;min-height:0!important;padding:12px!important;border-radius:12px!important}
+.civc-home .available-icon,.civc-home .course-icon{font-size:1.4rem!important;margin:9px 0 5px!important}
+.civc-home .available-course-card h3,.civc-home .path-card h3,.civc-home .course-tile h3{font-size:1rem!important;line-height:1.2!important}
+.civc-home .available-course-card p,.civc-home .path-card p,.civc-home .course-tile p{font-size:.79rem!important;line-height:1.38!important;margin-bottom:9px!important}
+.civc-home .available-badges,.civc-home .course-status-group{gap:3px!important}
+.civc-home .status-badge,.civc-home .course-status{font-size:.55rem!important;padding:3px 5px!important}
+.civc-home .available-open,.civc-home .course-action,.civc-home .path-action{display:inline-flex;align-items:center;min-height:44px;font-size:.81rem!important}
+.civc-home .path-card-top{margin-bottom:9px!important}.civc-home .path-icon{width:40px!important;height:40px!important;font-size:1.2rem!important}
+.civc-home .path-list{margin-bottom:10px!important;padding-left:15px!important;font-size:.78rem!important}
+.civc-home .foundation-path{margin-bottom:10px!important}
+.civc-home .core-step{grid-template-columns:38px minmax(0,1fr)!important;padding:12px!important;gap:9px!important}
+.civc-home .core-step-icon{width:38px!important;height:38px!important;font-size:1.2rem!important}
+.civc-home .core-step-content h3{font-size:1rem!important}.civc-home .core-step-content p{font-size:.8rem!important}
+.civc-home .core-boundary-note{grid-template-columns:35px minmax(0,1fr)!important;gap:10px!important;padding:12px!important;margin-top:12px!important}
+.civc-home .core-boundary-icon{width:32px!important;height:32px!important}
+.civc-home .learning-process{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.civc-home .learning-stage{min-height:0!important;padding:13px!important}
+.civc-home .learning-stage-icon{width:36px!important;height:36px!important;font-size:1.2rem!important}
+.civc-home .learning-stage h3{font-size:1rem!important;margin:8px 0 4px!important}
+.civc-home .learning-stage p{font-size:.8rem!important;line-height:1.35!important;margin-bottom:8px!important}
+.civc-home .home-spr{padding:26px 0!important}.civc-home .home-spr-heading{margin-bottom:14px!important}
+.civc-home .spr-process{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.civc-home .spr-arrow{display:none!important}.civc-home .spr-card{min-height:0!important;padding:10px!important}
+.civc-home .spr-icon{font-size:1.4rem!important}.civc-home .spr-card h3{font-size:1rem!important}
+.civc-home .spr-card p{font-size:.76rem!important;line-height:1.35!important}
+.civc-home .spr-rule{margin-top:12px!important;padding:10px!important}
+.civc-home .course-filters{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;overflow-x:auto;padding:3px 0 10px!important}
+.civc-home .filter-button{width:auto!important;flex:0 0 auto;min-height:48px!important;padding:9px 13px!important}
+.civc-home .authorization-section{padding:24px 0!important}.civc-home .authorization-panel{padding:14px!important}
+.civc-home .authorization-heading{grid-template-columns:40px minmax(0,1fr)!important;gap:10px!important}
+.civc-home .authorization-alert{width:38px!important;height:38px!important}
+.civc-home .authorization-process{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-top:14px!important}
+.civc-home .authorization-arrow{display:none!important}
+.civc-home .authorization-process article{min-height:0!important;padding:10px 5px!important}
+.civc-home .authorization-process h3{font-size:.85rem!important}.civc-home .authorization-process p{font-size:.73rem!important}
+.civc-home .civc-feedback-section{padding:22px 12px!important}
+.civc-home .civc-term-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.civc-home .civc-term-card{padding:11px!important}.civc-home .civc-term-card h3{font-size:1rem!important}
+.civc-home .civc-term-card p{font-size:.85rem!important;line-height:1.38!important}
+.civc-home .civc-term-card label{min-height:44px!important;margin-top:7px!important}
+.civc-home .home-feedback-drawer iframe{height:760px!important}
+}
+@media(max-width:370px){.civc-home .available-course-grid,.civc-home .path-grid,.civc-home .course-library,.civc-home .civc-term-grid{grid-template-columns:1fr!important}}
