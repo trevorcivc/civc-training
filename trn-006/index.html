@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -6,7 +7,7 @@
 <meta content="CIVC TRN-006 Gluten-Free Control" name="description"/>
 <title>TRN-006 Gluten-Free Control | CIVC Training</title>
 <link href="./css/trn-006.css" rel="stylesheet"/>
-</head>
+<link href="./css/trn-006-mobile-feedback.css" rel="stylesheet"/></head>
 <body>
 <div class="trn006-course" id="trn006Course">
 <header class="trn006-hero">
@@ -207,7 +208,7 @@
             supplier, material, site, or lot.
           </p>
 </div>
-<div class="trn006-interaction" data-activity="path-sequence">
+<div aria-labelledby="tapSequenceHeading" class="trn006-interaction" id="trn006TapSequence"><p class="trn006-practice-label">PRACTICE • TAP TO SELECT</p><h3 id="tapSequenceHeading">Build the product path</h3><p>Tap the stages in the order product and evidence move through CIVC. No dragging required. You can change your answer or start again.</p><div aria-live="polite" id="tapSequenceProgress">Select stage 1 of 7.</div><div class="trn006-tap-grid" id="tapSequenceChoices"></div><div aria-live="polite" class="trn006-tap-selected" id="tapSequenceSelected"></div><div class="trn006-action-row"><button class="trn006-button trn006-button-primary" id="tapSequenceCheck" type="button">Check Order</button><button class="trn006-button trn006-button-light" id="tapSequenceReset" type="button">Start Again</button></div><p class="trn006-feedback" id="tapSequenceFeedback" role="status"></p></div><div aria-hidden="true" class="trn006-interaction" data-activity="path-sequence" hidden="" style="display:none!important">
 <p class="trn006-practice-label">PRACTICE • SEQUENCE PRACTICE</p>
 <h3>Build the product path</h3>
 <p>
@@ -676,11 +677,11 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="trn006QuestionsTitle" class="trn006-section trn006-muted-section" id="trn006Questions"><div class="trn006-shell"><p class="trn006-section-label">ASK WHILE YOU LEARN</p><h2 id="trn006QuestionsTitle">Questions or Comments?</h2><p>Something confusing? Write it down now. This opens an email draft in your device's email app. You still need to add a recipient and send it.</p><form class="trn006-question-form" id="trn006QuestionForm"><label for="trn006LearnerName">Your name (optional)</label><input id="trn006LearnerName" maxlength="100"/><label for="trn006LearnerSection">Section</label><select id="trn006LearnerSection"><option>General TRN-006 feedback</option><option>Terms We Use</option><option>Gluten-Free Meaning</option><option>Product Path</option><option>Cross-Contact</option><option>Line Readiness</option><option>Sampling</option><option>Testing</option><option>Results</option><option>Genealogy</option><option>Final Practice</option><option>Knowledge Check</option></select><label for="trn006LearnerQuestion">Question or suggestion</label><textarea id="trn006LearnerQuestion" maxlength="2500" required="" rows="5"></textarea><button type="submit">Prepare email</button><p id="trn006QuestionStatus" role="status"></p></form><p class="trn006-read-note">For an actual gluten cross-contact concern, invalid test, uncertain lot or HOLD issue, stop affected activity, protect product and report directly to supervision or Quality. Do not rely on this form for urgent reporting.</p></div></section></main>
+<section aria-labelledby="trn006QuestionsTitle" class="trn006-section trn006-muted-section" id="trn006Questions"><div class="trn006-shell"><p class="trn006-section-label">ASK WHILE YOU LEARN</p><h2 id="trn006QuestionsTitle">Questions or Comments?</h2><p>Send your training questions or suggestions directly to CIVC Quality using the form below. No email app needed. Select TRN-006 in the course field.</p><iframe loading="lazy" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yVDe4G2ckkCADasFJP5DYqq18glZAF9Nk8Q-i60uqW1UM1RBQVlORlo2Q1cwWlRONTJRMExMRko0TC4u&amp;embed=true" style="display:block;width:100%;height:760px;border:0;border-radius:12px;background:#fff" title="CIVC Training Questions and Comments"></iframe><p><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yVDe4G2ckkCADasFJP5DYqq18glZAF9Nk8Q-i60uqW1UM1RBQVlORlo2Q1cwWlRONTJRMExMRko0TC4u" rel="noopener noreferrer" target="_blank">Open the feedback form in a new tab</a></p><form aria-hidden="true" class="trn006-question-form" hidden="" id="trn006QuestionForm" style="display:none!important"><label for="trn006LearnerName">Your name (optional)</label><input id="trn006LearnerName" maxlength="100"/><label for="trn006LearnerSection">Section</label><select id="trn006LearnerSection"><option>General TRN-006 feedback</option><option>Terms We Use</option><option>Gluten-Free Meaning</option><option>Product Path</option><option>Cross-Contact</option><option>Line Readiness</option><option>Sampling</option><option>Testing</option><option>Results</option><option>Genealogy</option><option>Final Practice</option><option>Knowledge Check</option></select><label for="trn006LearnerQuestion">Question or suggestion</label><textarea id="trn006LearnerQuestion" maxlength="2500" required="" rows="5"></textarea><button type="submit">Prepare email</button><p id="trn006QuestionStatus" role="status"></p></form><p class="trn006-read-note">For an actual gluten cross-contact concern, invalid test, uncertain lot or HOLD issue, stop affected activity, protect product and report directly to supervision or Quality. Do not rely on this form for urgent reporting.</p></div></section></main>
 <button aria-label="Return to the top of TRN-006" class="trn006-back-to-top" id="trn006BackToTop" type="button">
     ↑
   </button>
 </div>
 <script src="./js/trn-006.js"></script>
-</body>
+<script src="./js/trn-006-mobile-feedback.js"></script></body>
 </html>
