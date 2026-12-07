@@ -258,9 +258,7 @@
             false,
             "Evidence selected out of order",
             "The trace must preserve the evidence relationship in process order.",
-            "Select " +
-              config.labels[expected] +
-              " next."
+            "Review the evidence chain and try a different card."
           );
 
           return;
@@ -308,11 +306,7 @@
               " is in the correct position",
             config.reasons[selected] ||
               "This evidence belongs at this point in the trace.",
-            "Select " +
-              config.labels[
-                config.order[currentStep]
-              ] +
-              " next."
+            "Choose the next evidence card based on the process sequence."
           );
         }
       });
@@ -487,7 +481,7 @@
               false,
               destinationButton.textContent.trim() +
                 " is not the best starting source",
-              sourceExplanations[expected],
+              "Think about which record directly answers the selected question.",
               "Keep the request selected and choose the correct evidence source."
             );
 
@@ -810,9 +804,7 @@
           !selected &&
           shouldBeSelected
         ) {
-          button.classList.add(
-            "tr-is-missed"
-          );
+          
 
           allCorrect = false;
         }
@@ -842,7 +834,7 @@
             " OF " +
             expectedCount +
             " REQUIRED ITEMS FOUND",
-          "Green selections are correct, red selections should not have been chosen, and amber requirements were missed.",
+          "Review the requirements and try again. Selected incorrect choices are marked in red; unselected answers are not revealed.",
           "Revise the selections and check the activity again."
         );
       }
@@ -1314,3 +1306,4 @@
 
   updateProgress();
 })();
+(function(){"use strict";const root=document.getElementById('trn005Course');if(!root)return;const boxes=[...root.querySelectorAll('[data-tr-reading]')];function update(){const terms=boxes.filter(b=>b.dataset.trReading.startsWith('term-'));const count=terms.filter(b=>b.checked).length;document.getElementById('trReadingStatus').textContent=count+' of '+terms.length+' terms reviewed; '+boxes.filter(b=>b.checked).length+' of '+boxes.length+' total reading checks';const bar=document.getElementById('trReadingProgress');bar.max=terms.length;bar.value=count}boxes.forEach(b=>{const key='civc-trn005-read-v1-'+b.dataset.trReading;try{b.checked=localStorage.getItem(key)==='yes'}catch(e){}b.addEventListener('change',()=>{try{localStorage.setItem(key,b.checked?'yes':'no')}catch(e){}update()})});update();const form=document.getElementById('trn005QuestionForm');form.addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('trn005Question').value.trim(),status=document.getElementById('trn005QuestionStatus');if(!q){status.textContent='Enter a question or comment.';return}const name=document.getElementById('trn005Name').value.trim(),section=document.getElementById('trn005Section').value;status.textContent='Your email app should open. Add the training contact and press Send. Nothing has been submitted yet.';location.href='mailto:?subject='+encodeURIComponent('CIVC TRN-005 Training Question: '+section)+'&body='+encodeURIComponent('Name: '+(name||'Not provided')+'\nSection: '+section+'\n\n'+q)})})();
