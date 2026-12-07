@@ -676,7 +676,7 @@
           ),
           false,
           "The protection plan is incomplete.",
-          "Green items were correctly selected. Amber items were missed. Protect everything that may be affected or needed as evidence."
+          "Review the situation and try again. Consider the product, identification, records, nearby material, affected area and evidence."
         );
 
       }
@@ -790,14 +790,6 @@
 
               button.classList.add(
                 "or-is-incorrect"
-              );
-
-            } else if (
-              identityCorrect.includes(key)
-            ) {
-
-              button.classList.add(
-                "or-is-missed"
               );
 
             }
@@ -1076,16 +1068,6 @@
                 "or-is-incorrect"
               );
 
-            } else if (
-              organicScenarioCorrect.includes(
-                key
-              )
-            ) {
-
-              button.classList.add(
-                "or-is-missed"
-              );
-
             }
 
           }
@@ -1342,14 +1324,6 @@
                 "or-is-incorrect"
               );
 
-            } else if (
-              recordCorrect.includes(key)
-            ) {
-
-              button.classList.add(
-                "or-is-missed"
-              );
-
             }
 
           }
@@ -1486,14 +1460,6 @@
 
               button.classList.add(
                 "or-is-incorrect"
-              );
-
-            } else if (
-              conflictCorrect.includes(key)
-            ) {
-
-              button.classList.add(
-                "or-is-missed"
               );
 
             }
@@ -2256,4 +2222,12 @@
 
   updateProgress();
 
+})();
+/* Reading checkoffs and learner feedback, separate from official competency evidence. */
+(function(){"use strict";
+const root=document.getElementById('trn001Course');if(!root)return;
+const boxes=Array.from(root.querySelectorAll('[data-or-read]'));
+function update(){const terms=boxes.filter(b=>b.dataset.orRead.startsWith('term-'));const done=terms.filter(b=>b.checked).length;const status=document.getElementById('orReadingStatus');const bar=document.getElementById('orReadingProgress');if(status)status.textContent=done+' of '+terms.length+' terms reviewed; '+boxes.filter(b=>b.checked).length+' of '+boxes.length+' total reading checkoffs';if(bar){bar.max=terms.length;bar.value=done}}
+boxes.forEach(box=>{const key='civc-trn001-read-v1-'+box.dataset.orRead;try{box.checked=localStorage.getItem(key)==='yes'}catch(e){}box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'yes':'no')}catch(e){}update()})});update();
+const form=document.getElementById('orQuestionForm');if(form)form.addEventListener('submit',function(e){e.preventDefault();const question=document.getElementById('orQuestionText').value.trim();const status=document.getElementById('orQuestionStatus');if(!question){status.textContent='Enter your question first.';return}const name=document.getElementById('orQuestionName').value.trim();const section=document.getElementById('orQuestionSection').value;const subject='CIVC TRN-001 Training Question: '+section;const body='Name: '+(name||'Not provided')+'\nSection: '+section+'\n\n'+question;status.textContent='Your email app should open. Add the appropriate training contact and press Send. Your question has not been submitted yet.';window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
 })();
