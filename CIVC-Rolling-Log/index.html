@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17365D">
+<title>CIVC Rolling Log</title>
+<style>
+:root{--navy:#17365D;--teal:#176B78;--teal-l:#E3F1F2;--bg:#F3F6F9;--card:#fff;--ink:#1F2D3A;--mute:#5E6E7D;--line:#D6DFE7;
+--ok:#1E7B45;--ok-l:#E4F4EA;--warn:#A15C00;--warn-l:#FFF3DC;--bad:#B3261E;--bad-l:#FDE7E5;--r:12px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--navy);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px}
+header h1{font-size:17px;margin:0;flex:1}
+.who{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+main{max-width:760px;margin:0 auto;padding:12px 12px 92px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:13px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.lbl{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.lbl:first-of-type{margin-top:4px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+input,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-height:46px}
+textarea{min-height:60px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #8CC4CB;outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:12px 16px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;width:100%;font-size:17px}
+.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn.dark{background:var(--navy)}.btn.danger{background:var(--bad)}
+.btn.small{min-height:40px;padding:8px 12px;width:auto;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:grid;gap:10px;margin-top:14px}.btns.two{grid-template-columns:1fr 1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:24px;padding:10px 15px;font-weight:700;cursor:pointer;min-height:46px;font-size:15px}
+.chip.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.chip.suggest{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-l)}
+.chip.add{border-style:dashed;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--bg);border-radius:10px;padding:9px;text-align:center}
+.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px}
+.pill.ok{background:var(--ok-l);color:var(--ok)}.pill.bad{background:var(--bad-l);color:var(--bad)}
+.pill.warn{background:var(--warn-l);color:var(--warn)}.pill.info{background:var(--teal-l);color:var(--teal)}.pill.void{background:#ECEFF2;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;word-break:break-word}
+.alert{border-radius:10px;padding:12px;margin:10px 0;font-size:15px}
+.alert.bad{background:var(--bad-l);color:var(--bad);border:1px solid #F2B8B5}
+.alert.warn{background:var(--warn-l);color:#7A4500;border:1px solid #F0D28F}
+.alert.info{background:var(--teal-l);color:#0F4E57}
+.readings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rbox{border:2px solid var(--line);border-radius:10px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;cursor:pointer;font-weight:800;font-size:16px;padding:2px}
+.rbox small{font-size:11px;color:var(--mute);font-weight:600}
+.rbox.active{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.rbox.filled{background:var(--bg)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pad button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.pad button:active{background:var(--teal-l)}
+.pad .fn{font-size:16px;background:var(--bg)}
+.avgbox{margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{border-left:4px solid var(--teal);background:var(--bg);border-radius:8px;padding:9px 12px;margin-bottom:8px}
+.timeline li.adj{border-left-color:var(--navy)}.timeline li.out{border-left-color:var(--bad)}
+.timeline li.voided{opacity:.55;border-left-color:#9AA6B2}.timeline li.voided .val{text-decoration:line-through}
+.tl-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.val{font-size:19px;font-weight:800}.tl-note{font-size:14px;margin-top:3px;word-break:break-word}
+.link{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;padding:4px;font-size:13px}
+.runlist{list-style:none;padding:0;margin:0}
+.runlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
+.runlist li:last-child{border-bottom:0}
+.chart{width:100%;height:160px;display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg.two{grid-template-columns:1fr 1fr}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border:0;padding:12px 4px;font-weight:800;font-size:14px;color:var(--mute);cursor:pointer;min-height:58px}
+.tabs button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90vw;display:none}
+.lotline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lotcode{font-size:20px;font-weight:800;letter-spacing:.03em}
+.hidden{display:none!important}
+#printArea{display:none}
+@media (max-width:420px){.rbox{font-size:14px}.stat b{font-size:18px}.chip{padding:9px 12px;font-size:14px}}
+@media print{html,body{background:#fff!important}header,.tabs,main,.toast{display:none!important}
+#printArea{display:block;font:11pt/1.35 Arial,sans-serif;color:#000}#printArea h1{font-size:16pt;margin:0 0 4px}
+#printArea table{width:100%;border-collapse:collapse;margin:8px 0}#printArea th,#printArea td{border:1px solid #888;padding:4px 6px;text-align:left;font-size:10pt;vertical-align:top}
+#printArea th{background:#E8EFF7}#printArea .sig{margin-top:18px}}
+</style>
+</head>
+<body>
+<header><h1>CIVC Rolling Log</h1><button type="button" class="who" id="whoBtn">Operator</button></header>
+<main id="app" aria-live="polite"><div class="card"><h2>Loading…</h2><p class="meta">If this message stays, this viewer is blocking the app. Open it from GitHub Pages or download the file and open it in Edge or Chrome. SharePoint and OneDrive previews do not run apps.</p></div></main>
+<nav class="tabs" aria-label="Main">
+  <button type="button" data-tab="run" class="on">Current run</button>
+  <button type="button" data-tab="history">History</button>
+  <button type="button" data-tab="settings">Settings</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"></div>
+<script>
+(function(){
+'use strict';
+/* ================= CONFIGURATION — Quality to confirm before go-live ================= */
+const CONFIG = {
+  appVersion: '3.3',
+  remoteConfig: { url:'config.json', timeoutMs:4000 },   // Central settings file in the same GitHub folder (QA edits it there)
+  schemaVersion: 3,            // Bump when the stored data shape changes; add a step in migrate()
+  storageKey: 'civcRollingLog.v1',
+  // Product code: [min in, max in]. 0.020-0.035 is from the CIVC Oat Thickness Log (rev. 9-23-25). Confirm per product.
+  products: { OROM:[0.020,0.035], ROM:[0.020,0.035], ODPO:[0.020,0.035] },
+  operators: [],                                   // Pre-load names, or add them in the app
+  releasers: ['Trevor','Renee','Floor Production Lead'],
+  readingsPerCheck: 5,
+  digitsPerReading: 3,          // Caliper shows 0.025 -> operator taps 0 2 5, then auto-moves to next flake
+  checkReminderMin: 60,         // Reminder only (0 = off). Set to Quality's sampling frequency.
+  observations: ['Looks good','Some broken flakes','Thick flakes','Thin flakes','Hulls seen','Sticks seen','Fines / dusty'],
+  adjustments:  ['Tightened roll gap','Loosened roll gap','Increased feed','Decreased feed','Cleared / cleaned rolls'],
+  closeIssues:  ['None','Broken flakes','Hulls','Sticks','Out-of-spec thickness','Equipment stop'],
+  qualityEmail: '',
+  // ---- Extension settings ----
+  security: { autoLockMin:5, maxFails:5, lockoutMin:5, minPinLen:6 },   // Manager lock (Settings + exports)
+  // ---- Send to Quality (Microsoft Form, anonymous) ----
+  qualityForm: {
+    enabled: true,
+    base: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=yVDe4G2ckkCADasFJP5DYqq18glZAF9Nk8Q-i60uqW1UOURJSUhITzdKQ0pPMTc3Qlc3RFhRME1DUS4u',
+    maxUrl: 3800,   // keeps the link within browser / Forms limits; long check logs are shortened (full log stays in the app)
+    ids: { runId:'r93f2e73db7a443e3bb7181dd110d31e9', product:'r79975344fa1c40b3b4fbb7c68ee35a2f', inputLot:'r717280a8a7554d18801d4435b8f6eee6',
+      finishedLot:'r00cdcca4e3a3494ca389bd5f7ac72249', operator:'r16ba6f7733f0406b978f44a641725ae5', preOp:'r819d0b8f478d4fd5b700fd9a010e13b9',
+      started:'re70cb590e0d44f26bab64e7ec1a51d04', ended:'rb7ffe499491e4786912a8440fb459fe3', checks:'r1bb6c6a23b6e4adfa3324c1631afbb89',
+      avg:'ra8c692b77a714dcda11f4a8c0257103f', outCount:'r709836a6ac4e45f4a8685eb53ab3fc3e', appearance:'ra409b080ef2340c1b4bd25e368db69ae',
+      foreign:'r6cb10647c44347358793c62eae2d84fb', issues:'r3b2321a8d0d942569e1f5b711f6ec95a', notes:'r1e27390c9df7425982da20fa5d71d08f', log:'r6aac89df901d477898db25665bfb41cc' }
+  },
+  features: { sync:true },       // Kill switch for the Data sync card. Sync stays OFF until a URL is saved in Settings.
+  sync: { mode:'off', url:'', eventsUrl:'', batchSize:10 },
+  rules: { consecutiveOut:2, longRunHours:12 },   // Alerts shown on the run screen (0 = off). Quality to confirm.
+  // Rename exported columns to match the real SharePoint internal names, e.g. { InputLot:'Input_x0020_Lot' }
+  fieldMap: { runs:{}, events:{} }
+};
+
+/* ================= Storage ================= */
+const mem={}; let storageOK=true;
+const store={get(k){try{return localStorage.getItem(k);}catch(e){storageOK=false;return mem[k]||null;}},
+             set(k,v){try{localStorage.setItem(k,v);}catch(e){storageOK=false;mem[k]=v;}}};
+function defaults(){ return {lastOperator:'',operators:CONFIG.operators.slice(),recentInputLots:[],deviceName:'',keepAwake:true,configManaged:false,configOperators:[],configInfo:null,security:{hash:'',salt:'',rhash:'',rsalt:'',fails:0,lockUntil:0},deviceId:'D'+Math.random().toString(36).slice(2,8),sync:{mode:CONFIG.sync.mode,url:CONFIG.sync.url,eventsUrl:CONFIG.sync.eventsUrl},
+  products:JSON.parse(JSON.stringify(CONFIG.products)),reminderMin:CONFIG.checkReminderMin,qualityEmail:CONFIG.qualityEmail,sound:true}; }
+function load(){
+  try{ const d=JSON.parse(store.get(CONFIG.storageKey));
+    if(d&&Array.isArray(d.runs)){ const s=Object.assign(defaults(),d.settings||{}); s.security=Object.assign(defaults().security,s.security||{});
+      if(!s.operators.length && s.lastOperator) s.operators=[s.lastOperator];
+      d.settings=s; return migrate(d); } }catch(e){}
+  return {schemaVersion:CONFIG.schemaVersion,runs:[],settings:defaults()};
+}
+let db=load();
+function save(){ store.set(CONFIG.storageKey,JSON.stringify(db)); if(!storageOK) toast('Storage blocked: export before closing'); return true; }
+
+/* ================= CENTRAL CONFIG (config.json) =================
+   Specs, products, names and button lists live in config.json next to this page, so QA changes them once in GitHub and every phone picks them up
+   the next time the app opens online. Phones keep the last good copy for offline use. Invalid files are ignored.                              */
+const CFGKEY='civcRollingLog.config';
+function cleanList(a,max){ return Array.isArray(a)?a.map(x=>String(x).trim()).filter(Boolean).slice(0,max||40):null; }
+function sanitizeConfig(c){
+  if(!c||typeof c!=='object') return null; const o={};
+  if(c.products&&typeof c.products==='object'){ const p={};
+    Object.keys(c.products).forEach(k=>{ const key=String(k).toUpperCase().replace(/[^A-Z0-9]/g,''); const v=c.products[k];
+      if(key&&Array.isArray(v)){ const mn=Number(v[0]),mx=Number(v[1]); if(isFinite(mn)&&isFinite(mx)&&mn>0&&mx>mn&&mx<=0.5) p[key]=[mn,mx]; } });
+    if(Object.keys(p).length) o.products=p; }
+  ['releasers','observations','adjustments','closeIssues'].forEach(k=>{ const l=cleanList(c[k],30); if(l&&l.length) o[k]=l; });
+  const ops=cleanList(c.operators,60); if(ops) o.operators=ops;
+  if(c.reminderMin!=null&&isFinite(Number(c.reminderMin))&&Number(c.reminderMin)>=0&&Number(c.reminderMin)<=720) o.reminderMin=Math.round(Number(c.reminderMin));
+  o.version=String(c.version||'').slice(0,40); o.updated=String(c.updated||'').slice(0,40);
+  return (o.products||o.releasers||o.operators||o.observations||o.adjustments||o.closeIssues||o.reminderMin!=null)?o:null;
+}
+function applyConfig(c){
+  if(c.products) db.settings.products=JSON.parse(JSON.stringify(c.products));
+  ['releasers','observations','adjustments','closeIssues'].forEach(k=>{ if(c[k]) CONFIG[k]=c[k].slice(); });
+  if(c.reminderMin!=null) db.settings.reminderMin=c.reminderMin;
+  db.settings.configOperators=c.operators||[];
+}
+(function(){ try{ const c=sanitizeConfig(JSON.parse(store.get(CFGKEY))); if(c) applyConfig(c); }catch(e){} })();
+async function loadRemoteConfig(manual){
+  const R=CONFIG.remoteConfig; if(!R||!R.url) return false; let ok=false;
+  const ctl=('AbortController' in window)?new AbortController():null; const t=ctl?setTimeout(()=>ctl.abort(),R.timeoutMs||4000):null;
+  try{ const r=await fetch(R.url+(R.url.indexOf('?')>-1?'&':'?')+'t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const c=sanitizeConfig(await r.json()); if(!c) throw new Error('config.json has no usable settings');
+    applyConfig(c); store.set(CFGKEY,JSON.stringify(c)); db.settings.configManaged=true;
+    db.settings.configInfo={version:c.version,updated:c.updated,loadedAt:new Date().toISOString(),source:'live'}; save(); ok=true; }
+  catch(e){ if(db.settings.configInfo){ db.settings.configInfo=Object.assign({},db.settings.configInfo,{source:'saved copy',lastError:String(e.message||e).slice(0,80)}); save(); } }
+  finally{ if(t) clearTimeout(t); }
+  if(manual) toast(ok?'Settings updated from Quality':'Could not reach config. Using saved copy.');
+  const a=document.activeElement, typing=a&&/INPUT|TEXTAREA/.test(a.tagName);
+  if(!typing&&!state.closing&&(!state.view||state.tab!=='run')) render();
+  return ok;
+}
+let wl=null, wlBusy=false;
+async function keepAwake(on){ if(wlBusy) return; wlBusy=true;
+  try{ if(on){ if(!wl&&('wakeLock' in navigator)&&!document.hidden){ const l=await navigator.wakeLock.request('screen'); wl=l; l.addEventListener('release',()=>{ if(wl===l) wl=null; }); } }
+       else if(wl){ const l=wl; wl=null; await l.release(); } }catch(e){} wlBusy=false; }
+function updateWake(){ keepAwake(db.settings.keepAwake!==false&&db.runs.some(r=>r.status==='open')); }
+
+/* ================= Helpers ================= */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const nowISO=()=>new Date().toISOString();
+const fmtTime=iso=>new Date(iso).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const fmtDT=iso=>iso?new Date(iso).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const fmtIn=v=>(v==null||isNaN(v))?'-':Number(v).toFixed(4).replace(/0$/,'')+'"';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function num(v){ if(v==null)return NaN; v=String(v).trim(); if(v==='')return NaN; if(v.startsWith('.'))v='0'+v; const n=Number(v); return isFinite(n)?n:NaN; }
+function julianLot(prod,date){ const d=date||new Date(); const start=new Date(d.getFullYear(),0,0); const day=Math.floor((d-start)/86400000);
+  return prod+String(d.getFullYear()).slice(2)+String(day).padStart(3,'0'); }
+function addRecent(list,v,max){ v=(v||'').trim(); if(!v)return list; list=list.filter(x=>x.toLowerCase()!==v.toLowerCase()); list.unshift(v); return list.slice(0,max||6); }
+function minsAgo(iso){ return Math.round((Date.now()-new Date(iso))/60000); }
+function durText(m){ return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'; }
+
+const state={tab:'run',view:null,runId:null,closing:false,draft:null};
+const app=document.getElementById('app');
+const activeRuns=()=>db.runs.filter(r=>r.status==='open');
+const getRun=id=>db.runs.find(r=>r.id===id);
+const checks=run=>run.entries.filter(e=>e.type==='check'&&!e.voided);
+const inSpec=(run,v)=>v>=run.specMin-1e-9&&v<=run.specMax+1e-9;
+function stats(run){ const c=checks(run).map(e=>e.avg); if(!c.length)return{n:0};
+  return{n:c.length,avg:c.reduce((a,b)=>a+b,0)/c.length,min:Math.min(...c),max:Math.max(...c),out:checks(run).filter(e=>!inSpec(run,e.avg)).length}; }
+const operator=()=>db.settings.lastOperator;
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display='none',2400); }
+function beep(){ if(!db.settings.sound)return; try{ const a=new (window.AudioContext||window.webkitAudioContext)(); const o=a.createOscillator(); const g=a.createGain();
+  o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.value=.15; o.start(); setTimeout(()=>{o.stop();a.close();},350);}catch(e){} if(navigator.vibrate)navigator.vibrate([200,100,200]); }
+function chipHTML(items,sel,attr,opts){ opts=opts||{}; return `<div class="chips">${items.map(x=>`<button type="button" class="chip${(Array.isArray(sel)?sel.includes(x):sel===x)?' on':''}${opts.suggest===x?' suggest':''}" data-${attr}="${esc(x)}">${esc(x)}</button>`).join('')}${opts.add?`<button type="button" class="chip add" data-${attr}-add="1">+ ${esc(opts.add)}</button>`:''}</div>`; }
+
+/* ================= PLATFORM LAYER — extension points for later upgrades =================
+   1. migrate()            upgrades old saved data when the schema changes
+   2. bus (events)         run:start, check:add, adjust:add, entry:void, run:close, sync:done
+   3. Rules                alerts evaluated on the run screen
+   4. mapRun / mapEvent    flat, list-ready records (rename columns via CONFIG.fieldMap)
+   5. Adapters + outbox    sends changed runs to a flow / API; every record has a stable ID so re-sends are safe
+   6. window.CIVCRolling   public API for add-ons (registerAdapter, registerRule, on, getData)           */
+function migrateRun(r){ r.entries=r.entries||[]; r.rev=r.rev||1; r.updatedAt=r.updatedAt||r.startedAt; r.source=r.source||'rolling-log-app';
+  r.sync=r.sync||{state:'pending',attempts:0}; r.releasedBy=r.releasedBy||''; r.entries.forEach((e,i)=>{ e.runId=r.id; e.seq=i+1; }); return r; }
+function migrate(d){ d.runs.forEach(migrateRun); const sy=d.settings.sync||{}; d.settings.sync=Object.assign({mode:'off',url:'',eventsUrl:''},sy);
+  d.settings.deviceId=d.settings.deviceId||'D'+Math.random().toString(36).slice(2,8); d.schemaVersion=CONFIG.schemaVersion; return d; }
+
+const bus={h:{},on(n,f){ (this.h[n]=this.h[n]||[]).push(f); },emit(n,d){ [...(this.h[n]||[]),...(this.h['*']||[])].forEach(f=>{ try{ f(d,n); }catch(e){ console.error('handler error',n,e); } }); }};
+function touch(run){ run.rev=(run.rev||0)+1; run.updatedAt=nowISO(); run.entries.forEach((e,i)=>{ e.runId=run.id; e.seq=i+1; }); run.sync=Object.assign({},run.sync,{state:'pending'}); }
+function commit(run,evt,data){ touch(run); save(); bus.emit(evt,{run,data}); scheduleSync(); }
+
+const Rules=[
+  {id:'consecutive-out',run:run=>{ const n=CONFIG.rules.consecutiveOut, c=checks(run);
+    if(n>0&&c.length>=n&&c.slice(-n).every(x=>!x.inSpec)) return {level:'bad',text:`${n} checks in a row out of spec. Stop, notify the lead / Quality.`}; }},
+  {id:'long-run',run:run=>{ const h=CONFIG.rules.longRunHours; if(h>0&&run.status==='open'&&minsAgo(run.startedAt)>h*60) return {level:'warn',text:`Run has been open over ${h} hours. End it, or confirm it is still running.`}; }}
+];
+function evaluateRules(run){ return Rules.map(r=>{ try{ return r.run(run); }catch(e){ return null; } }).filter(Boolean); }
+
+const SYNC_SCHEMA='civc.rolling.v1';
+function rename(o,map){ if(!map||!Object.keys(map).length) return o; const r={}; Object.keys(o).forEach(k=>{ r[map[k]||k]=o[k]; }); return r; }
+function mapRun(run){ const st=stats(run), c=run.close||{};
+  return rename({RunId:run.id,Title:run.finishedLot||run.inputLot,Product:run.product,InputLot:run.inputLot,FinishedLot:run.finishedLot,FinishedLotAuto:!!run.finishedLotAuto,
+    WorkOrder:run.workOrder||'',Operator:run.operator,PreOpCheckedBy:run.releasedBy||'',SpecMin:run.specMin,SpecMax:run.specMax,Status:run.status==='open'?'Open':'Ended',
+    StartedAt:run.startedAt,EndedAt:c.at||null,CheckCount:st.n,AvgThickness:st.n?+st.avg.toFixed(4):null,MinThickness:st.n?st.min:null,MaxThickness:st.n?st.max:null,
+    OutOfSpecCount:st.n?st.out:0,FlakeAppearance:c.appearance||'',ForeignMaterial:c.foreignMaterial||'',Issues:c.issues||'',CloseNotes:c.notes||'',EndedBy:c.closedBy||'',
+    NeedsReview:run.status==='closed'?!!flagged(run):false,ConfigVersion:run.configVersion||'',QualityFormOpenedAt:(run.qualityForm&&run.qualityForm.openedAt)||null,QualityFormConfirmedAt:(run.qualityForm&&run.qualityForm.submittedAt)||null,Device:run.device||db.settings.deviceName||'',DeviceId:db.settings.deviceId,AppVersion:run.appVersion||CONFIG.appVersion,UpdatedAt:run.updatedAt},CONFIG.fieldMap.runs); }
+function mapEvent(e,run){ return rename({EntryId:e.id,RunId:run.id,Title:(run.finishedLot||run.inputLot)+' #'+e.seq,Seq:e.seq,Type:e.type==='check'?'Thickness check':'Adjustment',EventTime:e.at,Operator:e.operator,
+    Readings:e.readings?e.readings.join(' | '):'',ReadingCount:e.readings?e.readings.length:0,AvgThickness:e.avg==null?null:e.avg,InSpec:e.type==='check'?!!e.inSpec:null,
+    Observation:e.type==='check'?(e.note||''):'',Adjustment:e.type==='adjust'?e.text:'',Reason:e.type==='adjust'?(e.why||''):'',Voided:!!e.voided,VoidReason:e.voidReason||''},CONFIG.fieldMap.events); }
+function buildPayload(run,opts){ const ents=(opts&&opts.onlyDirty)?run.entries.filter(eventDirty):run.entries;
+  return {schema:SYNC_SCHEMA,kind:'run',sentAt:nowISO(),run:mapRun(run),events:ents.map(e=>mapEvent(e,run)),_entries:ents}; }
+function eventDirty(e){ return !e.syncedAt||(e.voidedAt&&e.voidedAt>e.syncedAt); }
+
+async function postJSON(url,body){ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body)}); if(!r.ok) throw new Error('HTTP '+r.status); return true; }
+const Adapters={
+  off:{label:'Off',send:async()=>{ throw new Error('Sync is off'); }},
+  // Power Automate "When an HTTP request is received" (or any HTTPS endpoint that returns 200 + CORS header).
+  // One URL = one flow gets {run, events[]}. Optional events URL = run summary to URL, each event to eventsUrl (smaller flows).
+  webhook:{label:'Power Automate / HTTPS',send:async(p,cfg)=>{ if(!cfg.url) throw new Error('No URL set');
+    const clean={schema:p.schema,kind:p.kind,sentAt:p.sentAt,run:p.run,events:p.events};
+    if(cfg.eventsUrl){ await postJSON(cfg.url,{schema:p.schema,kind:'run',sentAt:p.sentAt,run:p.run}); for(const ev of p.events) await postJSON(cfg.eventsUrl,{schema:p.schema,kind:'event',sentAt:p.sentAt,event:ev}); }
+    else await postJSON(cfg.url,clean); return true; }}
+};
+let syncing=false, syncTimer=null;
+const okUrl=u=>/^https:\/\/\S+$/i.test(u||'');
+function syncEnabled(){ const s=db.settings.sync; return !!(CONFIG.features.sync&&s&&s.mode!=='off'&&Adapters[s.mode]&&(s.mode!=='webhook'||okUrl(s.url))); }
+const pendingRuns=()=>db.runs.filter(r=>r.sync&&(r.sync.state==='pending'||r.sync.state==='error'));
+function scheduleSync(){ if(!syncEnabled())return; clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(false),1500); }
+async function syncNow(manual){
+  if(!syncEnabled()){ if(manual)toast('Sync is not set up'); return; }
+  if(syncing)return; if(navigator.onLine===false){ if(manual)toast('Offline. Will retry.'); return; }
+  syncing=true; let ok=0,bad=0; const cfg=db.settings.sync, ad=Adapters[cfg.mode];
+  const queue=pendingRuns().slice().reverse().slice(0,CONFIG.sync.batchSize);
+  for(const run of queue){ const v=run.rev, t0=nowISO(), p=buildPayload(run,{onlyDirty:true});
+    try{ await ad.send(p,cfg); p._entries.forEach(e=>{ e.syncedAt=t0; });
+      run.sync=run.rev===v?{state:'sent',sentAt:t0,attempts:(run.sync.attempts||0)+1}:Object.assign({},run.sync,{state:'pending'}); ok++; }
+    catch(e){ run.sync={state:'error',error:String(e.message||e).slice(0,120),lastTry:t0,attempts:(run.sync.attempts||0)+1}; bad++; }
+    save(); }
+  syncing=false; bus.emit('sync:done',{ok,bad}); if(manual)toast(`Sent ${ok}${bad?' · '+bad+' failed':''}`); refreshSyncUI();
+  if(ok&&pendingRuns().some(r=>r.sync.state==='pending')) scheduleSync();
+}
+function syncStatusText(){ const c={pending:0,sent:0,error:0}; db.runs.forEach(r=>{ const k=(r.sync&&r.sync.state)||'pending'; c[k]=(c[k]||0)+1; });
+  const le=db.runs.find(r=>r.sync&&r.sync.state==='error'); return `${c.sent} sent · ${c.pending} queued · ${c.error} failed`+(le?` — ${le.sync.error}`:''); }
+function refreshSyncUI(){ const el=document.getElementById('syncStatus'); if(el) el.textContent=syncStatusText(); }
+function syncPill(r){ if(!syncEnabled())return ''; const k=(r.sync&&r.sync.state)||'pending'; return ` <span class="pill ${k==='sent'?'ok':k==='error'?'bad':'info'}">${k==='sent'?'SYNCED':k==='error'?'SYNC ERR':'QUEUED'}</span>`; }
+function listCSV(rows){ if(!rows.length) return '\ufeff'; const cols=Object.keys(rows[0]); return '\ufeff'+[cols,...rows.map(r=>cols.map(c=>r[c]))].map(r=>r.map(csvCell).join(',')).join('\r\n'); }
+
+/* ================= MANAGER LOCK =================
+   Settings and bulk exports/backup need a manager PIN (QA, Product Manager, etc.). The PIN is set per device and stored only as a salted hash.
+   NOTE: this keeps floor workers out of Settings. It is not strong security (the page is a static website). Use the Quality Action Center
+   in SharePoint for anything that needs real sign-in.                                                                                */
+let mgrUntil=0;
+const isManager=()=>Date.now()<mgrUntil;
+function extendMgr(){ if(isManager()) mgrUntil=Date.now()+CONFIG.security.autoLockMin*60000; }
+function startMgr(){ mgrUntil=Date.now()+CONFIG.security.autoLockMin*60000; }
+const rand=n=>{ const a=new Uint8Array(n); (window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256)); return Array.from(a,x=>x.toString(16).padStart(2,'0')).join(''); };
+async function hashPin(pin,salt){
+  const enc=new TextEncoder();
+  if(window.crypto&&crypto.subtle){ const k=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},k,256);
+    return 'p1:'+Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join(''); }
+  let h=2166136261>>>0; const str=salt+'|'+pin; for(let r=0;r<20000;r++){ for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i)+r; h=Math.imul(h,16777619)>>>0; } }
+  return 'f1:'+h.toString(16);
+}
+function pinProblem(p1,p2){ const m=CONFIG.security.minPinLen;
+  if(!new RegExp('^\\d{'+m+',10}$').test(p1)) return `PIN must be ${m}–10 digits.`;
+  if(/^(\d)\1+$/.test(p1)||'01234567890123456789'.includes(p1)||'98765432109876543210'.includes(p1)) return 'Choose a PIN that is not repeated or in sequence.';
+  if(p1!==p2) return 'The two PIN entries do not match.'; return ''; }
+function newRecovery(){ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; const a=new Uint8Array(12); crypto.getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256);
+  const c=Array.from(a,x=>A[x%A.length]).join(''); return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12); }
+const normRC=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function setPin(pin){ const sec=db.settings.security; sec.salt=rand(16); sec.hash=await hashPin(pin,sec.salt);
+  const rc=newRecovery(); sec.rsalt=rand(16); sec.rhash=await hashPin(normRC(rc),sec.rsalt); sec.fails=0; sec.lockUntil=0; save(); return rc; }
+const lockWait=()=>Math.max(0,db.settings.security.lockUntil-Date.now());
+function noteFail(){ const sec=db.settings.security; sec.fails=(sec.fails||0)+1; if(sec.fails>=CONFIG.security.maxFails){ sec.fails=0; sec.lockUntil=Date.now()+CONFIG.security.lockoutMin*60000; } save(); }
+function lockMsg(){ const w=lockWait(); return w?`<div class="alert bad">Too many wrong tries. Try again in ${Math.ceil(w/60000)} min.</div>`:''; }
+function leaveLock(){ state.view=null; state.lockMode=null; state.lockRecovery=null; }
+function renderLock(){
+  const sec=db.settings.security, has=!!sec.hash; let mode=state.lockMode||(has?'unlock':'setup'); if(!has&&mode!=='shown') mode='setup';
+  const pinInput=(id,label)=>`<span class="lbl">${label}</span><input id="${id}" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="10">`;
+  const back='<button type="button" class="btn sec" id="lkBack">Back</button>';
+  let h='';
+  if(mode==='shown'){ h=`<div class="card"><h2>Manager PIN saved</h2><div class="alert warn"><b>Recovery code. Shown only once:</b>
+     <div class="lotcode" style="margin:8px 0">${esc(state.lockRecovery||'')}</div>Write it down and keep it with the Quality records. It is the only way to reset a forgotten PIN without clearing this device's saved records.</div>
+     <div class="btns"><button type="button" class="btn" id="lkDone">I saved it. Continue</button></div></div>`; }
+  else if(mode==='setup'){ h=`<div class="card"><h2>Set manager PIN</h2><p class="meta">Only QA, Product Manager or the Floor Production Lead should do this. It protects Settings and exports on this device.</p>
+     ${pinInput('np','New PIN ('+CONFIG.security.minPinLen+'–10 digits)')}${pinInput('np2','Confirm PIN')}<div id="lkErr"></div>
+     <div class="btns two">${back}<button type="button" class="btn" id="lkSet">Save PIN</button></div></div>`; }
+  else if(mode==='forgot'){ h=`<div class="card"><h2>Reset PIN</h2><p class="meta">Enter the recovery code from when the PIN was set.</p>
+     <span class="lbl">Recovery code</span><input id="rc" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
+     ${pinInput('np','New PIN')}${pinInput('np2','Confirm new PIN')}<div id="lkErr">${lockMsg()}</div>
+     <div class="btns two"><button type="button" class="btn sec" id="lkBackU">Back</button><button type="button" class="btn" id="lkReset">Reset PIN</button></div></div>`; }
+  else { h=`<div class="card"><h2>🔒 Manager access</h2><p class="meta">Settings are for QA, Product Manager and leads. Enter the manager PIN.</p>
+     ${pinInput('pin','Manager PIN')}<div id="lkErr">${lockMsg()}</div>
+     <div class="btns two">${back}<button type="button" class="btn" id="lkGo">Unlock</button></div>
+     <div class="btns"><button type="button" class="link" id="lkForgot">Forgot PIN?</button></div></div>`; }
+  app.innerHTML=h;
+  const $=id=>app.querySelector(id), err=m=>{ const e=$('#lkErr'); if(e) e.innerHTML=m?`<div class="alert bad">${m}</div>`:''; };
+  let busy=false;
+  const guarded=fn=>async()=>{ if(busy)return; busy=true; try{ await fn(); }finally{ busy=false; } };
+  const goBack=()=>{ leaveLock(); state.tab='run'; setTabs(); render(); };
+  const enter=()=>{ startMgr(); const t=state.lockReturn||'settings'; leaveLock(); state.tab=t; setTabs(); render(); };
+  const wait='Too many wrong tries. Wait a few minutes.';
+  if($('#lkBack')) $('#lkBack').addEventListener('click',goBack);
+  if($('#lkBackU')) $('#lkBackU').addEventListener('click',()=>{ state.lockMode='unlock'; render(); });
+  if($('#lkDone')) $('#lkDone').addEventListener('click',()=>{ state.lockRecovery=null; enter(); });
+  if($('#lkForgot')) $('#lkForgot').addEventListener('click',()=>{ state.lockMode='forgot'; render(); });
+  if($('#lkSet')) $('#lkSet').addEventListener('click',guarded(async()=>{
+    const p=pinProblem($('#np').value,$('#np2').value); if(p) return err(p);
+    state.lockRecovery=await setPin($('#np').value); state.lockMode='shown'; startMgr(); render(); }));
+  if($('#lkGo')){
+    const go=guarded(async()=>{
+      if(lockWait()) return err(wait);
+      let ok=false; try{ ok=(await hashPin($('#pin').value,sec.salt))===sec.hash; }catch(e){ return err('This browser cannot check PINs.'); }
+      if(ok){ sec.fails=0; save(); return enter(); }
+      noteFail(); if($('#pin')) $('#pin').value=''; err(lockWait()?wait:'Wrong PIN.'); });
+    $('#lkGo').addEventListener('click',go);
+    $('#pin').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+    setTimeout(()=>{ const pi=$('#pin'); if(pi) pi.focus(); },30); }
+  if($('#lkReset')) $('#lkReset').addEventListener('click',guarded(async()=>{
+    if(lockWait()) return err(wait);
+    const p=pinProblem($('#np').value,$('#np2').value); if(p) return err(p);
+    const ok=(await hashPin(normRC($('#rc').value),sec.rsalt))===sec.rhash;
+    if(!ok){ noteFail(); return err(lockWait()?wait:'Recovery code does not match.'); }
+    sec.fails=0; state.lockRecovery=await setPin($('#np').value); state.lockMode='shown'; startMgr(); render(); }));
+}
+function managerCardHTML(){ return `<div class="card"><div class="tl-top"><h2 style="margin:0">Manager access</h2><span class="pill ok">UNLOCKED</span></div>
+  <p class="meta">Locks by itself after ${CONFIG.security.autoLockMin} min without a tap, or when the screen is switched away.</p>
+  <div class="btns two"><button type="button" class="btn sec" id="mgrLock">🔒 Lock now</button><button type="button" class="btn sec" id="mgrChange">Change PIN</button></div>
+  <div id="pinChange" class="hidden"><span class="lbl">New PIN</span><input id="cp1" type="password" inputmode="numeric" maxlength="10" autocomplete="off"><span class="lbl">Confirm</span><input id="cp2" type="password" inputmode="numeric" maxlength="10" autocomplete="off">
+  <div id="cpErr"></div><div class="btns"><button type="button" class="btn" id="cpSave">Save new PIN</button></div><p class="hint">A new recovery code will be shown.</p></div></div>`; }
+function bindManagerCard(){
+  const $=id=>app.querySelector(id);
+  $('#mgrLock').addEventListener('click',()=>{ mgrUntil=0; state.tab='run'; state.view=null; setTabs(); toast('Locked'); render(); });
+  $('#mgrChange').addEventListener('click',()=>$('#pinChange').classList.toggle('hidden'));
+  $('#cpSave').addEventListener('click',async()=>{ const p=pinProblem($('#cp1').value,$('#cp2').value); if(p){ $('#cpErr').innerHTML=`<div class="alert bad">${p}</div>`; return; }
+    state.lockRecovery=await setPin($('#cp1').value); state.lockMode='shown'; state.lockReturn='settings'; state.view='lock'; startMgr(); render(); });
+}
+
+/* ================= SEND TO QUALITY (pre-filled Microsoft Form) ================= */
+function formLogLines(run){
+  return run.entries.filter(e=>!e.voided).map(e=>e.type==='check'
+    ? `${fmtTime(e.at)} check ${e.avg.toFixed(4)} in ${e.inSpec?'OK':'OUT'} (${e.readings.length} flakes) ${e.operator}${e.note?' - '+e.note:''}`
+    : `${fmtTime(e.at)} ADJUST ${e.text}${e.why?' - '+e.why:''} (${e.operator})`);
+}
+function buildFormUrl(run){
+  const F=CONFIG.qualityForm, id=F.ids, st=stats(run), c=run.close||{};
+  const f={ runId:run.id, product:run.product, inputLot:run.inputLot, finishedLot:run.finishedLot||'', operator:run.operator, preOp:run.releasedBy||run.releaseRef||'',
+    started:fmtDT(run.startedAt), ended:fmtDT(c.at), checks:String(st.n), avg:st.n?st.avg.toFixed(4):'', outCount:String(st.n?st.out:0),
+    issues:c.issues||'', notes:(c.notes||'').slice(0,2500) };
+  let url=F.base; const add=(k,v)=>{ if(v!=null&&String(v)!=='') url+='&'+id[k]+'='+encodeURIComponent(String(v)); };
+  Object.keys(f).forEach(k=>add(k,f[k]));
+  if(c.appearance) add('appearance',JSON.stringify(c.appearance));   // Forms expects choice answers as quoted text
+  if(c.foreignMaterial) add('foreign',JSON.stringify(c.foreignMaterial));
+  const lines=formLogLines(run); let used=lines.length;
+  const mk=n=>{ const t=lines.slice(0,n).join('\n'); return n<lines.length?(t?t+'\n':'')+`... ${lines.length-n} more line(s). Full log is in the app / CSV for run ${run.id}.`:t; };
+  const fits=t=>(url.length+('&'+id.log+'='+encodeURIComponent(t)).length)<=F.maxUrl;
+  while(used>0&&!fits(mk(used))) used--;
+  const text=mk(used);
+  add('log',text);
+  return {url,truncated:used<lines.length,lineCount:lines.length};
+}
+function formState(run){ const q=run.qualityForm||{}; return q.submittedAt?'sent':(q.openedAt?'opened':'notsent'); }
+function formPill(r){ if(!CONFIG.qualityForm.enabled||r.status!=='closed')return ''; const k=formState(r);
+  return ` <span class="pill ${k==='sent'?'ok':k==='opened'?'warn':'bad'}">${k==='sent'?'SENT TO QUALITY':k==='opened'?'FORM OPENED':'NOT SENT'}</span>`; }
+function openForm(run){
+  const r=buildFormUrl(run); run.qualityForm=Object.assign({},run.qualityForm,{openedAt:nowISO(),truncated:r.truncated}); commit(run,'form:opened');
+  const a=document.createElement('a'); a.href=r.url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),300);
+}
+function confirmSubmitted(run){ run.qualityForm=Object.assign({},run.qualityForm,{submittedAt:nowISO(),confirmedBy:operator()}); commit(run,'form:submitted'); }
+function unsentRuns(){ return CONFIG.qualityForm.enabled?db.runs.filter(r=>r.status==='closed'&&formState(r)!=='sent'):[]; }
+
+/* ================= Operator picker ================= */
+const whoBtn=document.getElementById('whoBtn');
+whoBtn.addEventListener('click',()=>{ state.view='who'; state.tab='run'; setTabs(); render(); });
+function renderWho(){
+  const ops=[...new Set([...(db.settings.configOperators||[]),...db.settings.operators])];
+  app.innerHTML=`<div class="card"><h2>Who is on the roller?</h2>
+   ${ops.length?chipHTML(ops,operator(),'op'):'<p class="meta">No names yet. Add yours below.</p>'}
+   <span class="lbl">New name</span><div style="display:flex;gap:8px"><input id="newOp" placeholder="First name or initials" autocomplete="off"><button type="button" class="btn small" id="addOp">Add</button></div>
+   ${ops.length?'<p class="hint" style="margin-top:12px">Tap a name to remove it from this list in Settings.</p>':''}</div>`;
+  app.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>pickOp(b.dataset.op)));
+  const add=()=>{ const v=app.querySelector('#newOp').value.trim(); if(!v){app.querySelector('#newOp').focus();return;} db.settings.operators=addRecent(db.settings.operators,v,20); pickOp(v); };
+  app.querySelector('#addOp').addEventListener('click',add);
+  app.querySelector('#newOp').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();add();} });
+}
+function pickOp(v){ db.settings.lastOperator=v; db.settings.operators=addRecent(db.settings.operators,v,20); save(); toast('Operator: '+v); state.view=state.after||null; state.after=null; render(); }
+
+/* ================= Router ================= */
+function setTabs(){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===state.tab)); }
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{ state.tab=b.dataset.tab; state.view=null; state.runId=null; state.closing=false; setTabs(); render(); }));
+function render(){
+  whoBtn.textContent=operator()?(operator()+' ▾'):'Pick operator';
+  updateWake();
+  if(state.view==='who') return renderWho();
+  if(state.view==='lock') return renderLock();
+  if(state.tab==='settings'&&!isManager()){ state.view='lock'; state.lockReturn='settings'; return renderLock(); }
+  if(!operator() && state.tab==='run'){ state.view='who'; return renderWho(); }
+  if(state.tab==='history') return state.view==='summary'?renderSummary(getRun(state.runId)):renderHistory();
+  if(state.tab==='settings') return renderSettings();
+  if(state.view==='start') return renderStart();
+  if(state.view==='summary') return renderSummary(getRun(state.runId));
+  const open=activeRuns(), cur=state.runId&&getRun(state.runId);
+  if(cur&&cur.status==='open') return renderRun(cur);
+  if(open.length===1){ state.runId=open[0].id; return renderRun(open[0]); }
+  renderHome(open);
+}
+
+/* ================= Home ================= */
+function renderHome(open){
+  const last=db.runs.find(r=>r.status==='closed');
+  const un=unsentRuns();
+  app.innerHTML=`${un.length?`<div class="alert warn"><b>${un.length} finished run${un.length>1?'s':''} not sent to Quality.</b> <button type="button" class="link" id="goUnsent">Open</button></div>`:''}<div class="card"><h2>Ready to roll</h2><p class="meta">Start a run when the roller begins a lot.</p>
+   <div class="btns"><button type="button" class="btn" id="startBtn">▶ Start new run</button>
+   ${last?`<button type="button" class="btn sec" id="againBtn">Same as last: ${esc(last.product)} · ${esc(last.inputLot)}</button>`:''}</div></div>
+   ${open.length>1?`<div class="card"><h3>Open runs</h3><ul class="runlist">${open.map(r=>`<li><div><b>${esc(r.finishedLot||r.inputLot)}</b><div class="meta">${esc(r.product)} · ${fmtDT(r.startedAt)}</div></div><button type="button" class="btn small" data-open="${r.id}">Open</button></li>`).join('')}</ul></div>`:''}`;
+  app.querySelector('#startBtn').addEventListener('click',()=>{ state.draft=null; state.view='start'; render(); });
+  const gu=app.querySelector('#goUnsent'); if(gu) gu.addEventListener('click',()=>{ state.runId=un[0].id; state.view='summary'; render(); });
+  const ag=app.querySelector('#againBtn'); if(ag) ag.addEventListener('click',()=>{ state.draft={product:last.product,inputLot:last.inputLot}; state.view='start'; render(); });
+  app.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{ state.runId=b.dataset.open; render(); }));
+}
+
+/* ================= Start run (mostly taps) ================= */
+function renderStart(){
+  const s=db.settings, prods=Object.keys(s.products);
+  const d=state.draft=Object.assign({product:'',inputLot:'',finishedLot:'',lotEdited:false,releasedBy:'',workOrder:''},state.draft||{});
+  if(d.product && !d.lotEdited) d.finishedLot=julianLot(d.product);
+  const spec=d.product&&s.products[d.product];
+  app.innerHTML=`<div class="card"><h2>Start rolling run</h2>
+   <span class="lbl">1. Product</span>${chipHTML(prods,d.product,'prod')}
+   <span class="lbl">2. Input groat lot</span>
+   ${s.recentInputLots.length?chipHTML(s.recentInputLots,d.inputLot,'lot'):''}
+   <input id="inLot" placeholder="${s.recentInputLots.length?'Or type a new lot':'Type input lot'}" autocapitalize="characters" autocomplete="off" value="${s.recentInputLots.includes(d.inputLot)?'':esc(d.inputLot)}" style="margin-top:8px">
+   <span class="lbl">3. Pre-op release checked by</span>${chipHTML(CONFIG.releasers,d.releasedBy,'rel')}
+   <span class="lbl">Finished lot <span class="hint">auto: product + year + Julian day</span></span>
+   <div class="lotline"><span class="lotcode" id="lotCode">${esc(d.finishedLot||'— pick product —')}</span><button type="button" class="link" id="editLot">Change</button></div>
+   <input id="fLot" class="hidden" autocapitalize="characters" value="${esc(d.finishedLot)}" style="margin-top:6px">
+   ${spec?`<p class="meta" style="margin:10px 0 0">Thickness spec: <b>${fmtIn(spec[0])} – ${fmtIn(spec[1])}</b> (set by Quality)</p>`:''}
+   <details style="margin-top:10px"><summary class="meta">Work order (optional)</summary><input id="wo" value="${esc(d.workOrder)}" style="margin-top:6px"></details>
+   <div id="startErr"></div>
+   <div class="btns two"><button type="button" class="btn sec" id="cancel">Cancel</button><button type="button" class="btn" id="go">Start run</button></div></div>`;
+  const keep=()=>{ d.inputLot=d.inputLot; const t=app.querySelector('#inLot').value.trim(); if(t) d.inputLot=t.toUpperCase(); d.workOrder=app.querySelector('#wo').value.trim(); if(d.lotEdited) d.finishedLot=app.querySelector('#fLot').value.trim().toUpperCase(); };
+  app.querySelectorAll('[data-prod]').forEach(b=>b.addEventListener('click',()=>{ keep(); d.product=b.dataset.prod; render(); }));
+  app.querySelectorAll('[data-lot]').forEach(b=>b.addEventListener('click',()=>{ keep(); d.inputLot=b.dataset.lot; app.querySelector('#inLot').value=''; render(); }));
+  app.querySelector('#inLot').addEventListener('input',e=>{ if(e.target.value.trim()){ d.inputLot=e.target.value.trim().toUpperCase(); app.querySelectorAll('[data-lot]').forEach(b=>b.classList.remove('on')); } });
+  app.querySelectorAll('[data-rel]').forEach(b=>b.addEventListener('click',()=>{ keep(); d.releasedBy=b.dataset.rel; render(); }));
+  app.querySelector('#editLot').addEventListener('click',()=>{ d.lotEdited=true; const f=app.querySelector('#fLot'); f.classList.remove('hidden'); f.focus(); f.select(); });
+  app.querySelector('#cancel').addEventListener('click',()=>{ state.view=null; state.draft=null; render(); });
+  app.querySelector('#go').addEventListener('click',()=>{
+    keep(); const errs=[];
+    if(!d.product) errs.push('Tap a product.');
+    if(!d.inputLot) errs.push('Pick or type the input lot.');
+    if(!d.releasedBy) errs.push('Tap who checked the pre-op release. Do not roll before release.');
+    if(errs.length){ app.querySelector('#startErr').innerHTML=`<div class="alert bad">${errs.join('<br>')}</div>`; return; }
+    const sp=s.products[d.product];
+    const run={id:uid(),status:'open',configVersion:(s.configInfo&&s.configInfo.version)||'',startedAt:nowISO(),operator:operator(),product:d.product,workOrder:d.workOrder,inputLot:d.inputLot,
+      finishedLot:d.finishedLot,finishedLotAuto:!d.lotEdited,rev:0,sync:{state:'pending',attempts:0},source:'rolling-log-app',releaseRef:'Pre-op checked by '+d.releasedBy,releasedBy:d.releasedBy,
+      specMin:sp[0],specMax:sp[1],device:s.deviceName||'',entries:[],close:null,appVersion:CONFIG.appVersion};
+    db.runs.unshift(run); s.recentInputLots=addRecent(s.recentInputLots,d.inputLot,6);
+    commit(run,'run:start'); state.view=null; state.draft=null; state.runId=run.id; toast('Run started'); render();
+  });
+}
+
+/* ================= Active run ================= */
+let pad={vals:[],i:0,obs:[]};
+function resetPad(){ pad={vals:Array(CONFIG.readingsPerCheck).fill(''),i:0,obs:[]}; }
+resetPad();
+function padVal(s){ return s===''?NaN:Number('0.'+s); }
+function renderRun(run){
+  const st=stats(run), cs=checks(run), last=cs[cs.length-1];
+  const rm=+db.settings.reminderMin||0, ref=last?last.at:run.startedAt, since=minsAgo(ref), due=rm>0&&since>=rm;
+  const lastAdj=[...run.entries].reverse().find(e=>!e.voided);
+  const suggest = last && !last.inSpec && !(lastAdj&&lastAdj.type==='adjust') ? (last.avg>run.specMax?'Tightened roll gap':'Loosened roll gap') : null;
+  app.innerHTML=`
+  <div class="card">
+    <div class="tl-top"><h2 style="margin:0">${esc(run.product)} · ${esc(run.finishedLot||'Lot pending')}</h2><span class="pill info">RUNNING ${durText(minsAgo(run.startedAt))}</span></div>
+    <p class="meta" style="margin:4px 0 0">Input ${esc(run.inputLot)} · Spec ${fmtIn(run.specMin)}–${fmtIn(run.specMax)}</p>
+    ${due?`<div class="alert warn"><b>Check due.</b> ${durText(since)} since ${last?'last check':'start'}.</div>`:''}
+    ${evaluateRules(run).map(a=>`<div class="alert ${a.level}">${esc(a.text)}</div>`).join('')}
+    <div class="stats"><div class="stat"><b>${st.n}</b><span>Checks</span></div>
+      <div class="stat"><b>${last?fmtIn(last.avg):'-'}</b><span>Last${last?' · '+since+' min ago':''}</span></div>
+      <div class="stat"><b style="color:${st.out?'var(--bad)':'inherit'}">${st.n?st.out:'-'}</b><span>Out of spec</span></div></div>
+    ${st.n>=2?'<canvas class="chart" id="chart" aria-label="Thickness trend"></canvas>':''}
+  </div>
+  ${suggest?`<div class="alert bad"><b>Last check out of spec (${fmtIn(last.avg)}).</b> Adjust the rolls, then take another check.</div>`:''}
+  <div class="card" id="checkCard">
+    <h2>Caliper check</h2>
+    <p class="meta" style="margin:0 0 8px">Tap the digits after "0." for each flake. It moves to the next flake automatically.</p>
+    <div class="readings" id="rboxes"></div>
+    <div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')}
+      <button type="button" class="fn" data-k="back" aria-label="Delete">⌫</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="next">Next ›</button></div>
+    <div class="avgbox" id="avgOut"><span>Average</span><span>-</span></div>
+    <div id="checkMsg"></div>
+    <span class="lbl">Flakes look <span class="hint">(tap any)</span></span>${chipHTML(CONFIG.observations,pad.obs,'obs')}
+    <div class="btns"><button type="button" class="btn" id="saveCheck" disabled>Save check</button></div>
+  </div>
+  <div class="card"><h2>Adjustment</h2><p class="meta" style="margin:0 0 8px">Tap what you changed. It saves right away.</p>
+    ${chipHTML(CONFIG.adjustments,null,'adj',{suggest,add:'Other'})}</div>
+  <div class="card"><h3>This run</h3>${timelineHTML(run,true)}</div>
+  <div class="card" id="closeCard">${state.closing?closeFormHTML(run):`<div class="btns"><button type="button" class="btn sec" id="closeBtn">■ End run</button></div>`}</div>`;
+  if(st.n>=2) drawChart(app.querySelector('#chart'),run);
+  drawPad(run);
+  app.querySelector('#pad').addEventListener('click',e=>{ const k=e.target.closest('[data-k]'); if(!k)return; key(k.dataset.k,run); });
+  app.querySelectorAll('[data-obs]').forEach(b=>b.addEventListener('click',()=>{ const o=b.dataset.obs;
+    if(o==='Looks good') pad.obs=pad.obs.includes(o)?[]:[o]; else { pad.obs=pad.obs.filter(x=>x!=='Looks good'); pad.obs=pad.obs.includes(o)?pad.obs.filter(x=>x!==o):pad.obs.concat(o); }
+    app.querySelectorAll('[data-obs]').forEach(c=>c.classList.toggle('on',pad.obs.includes(c.dataset.obs))); }));
+  app.querySelector('#saveCheck').addEventListener('click',()=>saveCheck(run));
+  app.querySelectorAll('[data-adj]').forEach(b=>b.addEventListener('click',()=>addAdj(run,b.dataset.adj,last)));
+  const other=app.querySelector('[data-adj-add]'); if(other) other.addEventListener('click',()=>{ const t=prompt('What was changed?'); if(t&&t.trim()) addAdj(run,t.trim(),last); });
+  bindTimeline(run);
+  if(state.closing) bindClose(run);
+  else app.querySelector('#closeBtn').addEventListener('click',()=>{ state.closing=true; render(); setTimeout(()=>document.getElementById('closeCard').scrollIntoView({behavior:'smooth'}),30); });
+  if(due && !renderRun._beeped){ renderRun._beeped=ref; beep(); } if(!due) renderRun._beeped=null;
+}
+function key(k,run){
+  const n=CONFIG.readingsPerCheck, cur=pad.vals[pad.i];
+  if(k==='back'){ if(cur===''&&pad.i>0){ pad.i--; } else pad.vals[pad.i]=cur.slice(0,-1); }
+  else if(k==='next'){ if(pad.i<n-1) pad.i++; }
+  else { if(cur.length>=CONFIG.digitsPerReading){ if(pad.i<n-1){ pad.i++; pad.vals[pad.i]=k; } }
+         else { pad.vals[pad.i]=cur+k; if(pad.vals[pad.i].length>=CONFIG.digitsPerReading && pad.i<n-1) pad.i++; } }
+  drawPad(run);
+}
+function drawPad(run){
+  const box=app.querySelector('#rboxes'); if(!box)return;
+  box.innerHTML=pad.vals.map((v,i)=>`<div class="rbox${i===pad.i?' active':''}${v?' filled':''}" data-i="${i}" role="button" tabindex="0" aria-label="Flake ${i+1}"><small>Flake ${i+1}</small>${v?'0.'+esc(v):'—'}</div>`).join('');
+  box.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>{ pad.i=+b.dataset.i; drawPad(run); }));
+  const vals=pad.vals.map(padVal).filter(v=>!isNaN(v));
+  const out=app.querySelector('#avgOut'), msg=app.querySelector('#checkMsg'), btn=app.querySelector('#saveCheck');
+  if(!vals.length){ out.innerHTML='<span>Average</span><span>-</span>'; msg.innerHTML=''; btn.disabled=true; btn.textContent='Save check'; return; }
+  const a=vals.reduce((x,y)=>x+y,0)/vals.length, ok=inSpec(run,a);
+  out.innerHTML=`<span>Average of ${vals.length}</span><span>${fmtIn(a)} <span class="pill ${ok?'ok':'bad'}">${ok?'IN SPEC':'OUT'}</span></span>`;
+  const big=vals.some(v=>v>=run.specMax*5);
+  msg.innerHTML = big?`<div class="alert warn">One reading is far above spec. Check the caliper digits (e.g. 0.025 is typed 0 2 5).</div>`
+    : !ok?'<div class="alert bad">Out of spec. Save, adjust the rolls, and check again. Tell the lead.</div>':'';
+  btn.disabled=false; btn.textContent=`Save check (${vals.length} flake${vals.length>1?'s':''})`;
+}
+function saveCheck(run){
+  if(saveCheck._busy)return; saveCheck._busy=true; setTimeout(()=>saveCheck._busy=false,700);
+  const vals=pad.vals.map(padVal).filter(v=>!isNaN(v)); if(!vals.length)return;
+  const a=vals.reduce((x,y)=>x+y,0)/vals.length;
+  const e={id:uid(),type:'check',at:nowISO(),operator:operator(),readings:vals.map(v=>+v.toFixed(4)),avg:+a.toFixed(4),inSpec:inSpec(run,a),note:pad.obs.join(', '),voided:false};
+  run.entries.push(e); commit(run,'check:add',e); resetPad(); toast(e.inSpec?'✓ Check saved':'Saved — OUT OF SPEC'); if(!e.inSpec) beep(); render(); window.scrollTo(0,0);
+}
+function addAdj(run,text,last){
+  const why = last && !last.inSpec ? `Last check ${fmtIn(last.avg)} out of spec` : '';
+  run.entries.push({id:uid(),type:'adjust',at:nowISO(),operator:operator(),text,why,voided:false});
+  commit(run,'adjust:add',run.entries[run.entries.length-1]); toast('Adjustment saved: '+text+'. Take a new check.'); render();
+}
+function timelineHTML(run,editable){
+  if(!run.entries.length) return '<p class="meta">Nothing recorded yet.</p>';
+  return `<ul class="timeline">${[...run.entries].reverse().map(e=>{
+    const cls=e.voided?'voided':(e.type==='adjust'?'adj':(!e.inSpec?'out':''));
+    const vb=editable&&!e.voided?`<button type="button" class="link" data-void="${e.id}">Undo</button>`:'';
+    const vn=e.voided?`<div class="tl-note"><span class="pill void">VOIDED</span> ${esc(e.voidReason)} (${fmtTime(e.voidedAt)})</div>`:'';
+    if(e.type==='check') return `<li class="${cls}"><div class="tl-top"><span><span class="val">${fmtIn(e.avg)}</span> <span class="pill ${e.inSpec?'ok':'bad'}">${e.inSpec?'IN SPEC':'OUT'}</span></span><span class="meta">${fmtTime(e.at)} · ${esc(e.operator)} ${vb}</span></div>
+      <div class="tl-note meta">${e.readings.map(fmtIn).join(', ')}</div>${e.note?`<div class="tl-note">${esc(e.note)}</div>`:''}${vn}</li>`;
+    return `<li class="${cls}"><div class="tl-top"><span class="pill info">ADJUSTMENT</span><span class="meta">${fmtTime(e.at)} · ${esc(e.operator)} ${vb}</span></div><div class="tl-note"><b>${esc(e.text)}</b>${e.why?' — '+esc(e.why):''}</div>${vn}</li>`;
+  }).join('')}</ul>`;
+}
+function bindTimeline(run){
+  app.querySelectorAll('[data-void]').forEach(b=>b.addEventListener('click',()=>{
+    const e=run.entries.find(x=>x.id===b.dataset.void);
+    if(!confirm('Undo this entry? It stays in the record marked VOIDED.'))return;
+    e.voided=true; e.voidReason='Undone by '+operator(); e.voidedAt=nowISO(); commit(run,'entry:void',e); toast('Entry voided'); render(); }));
+}
+
+/* ================= Close run ================= */
+let closeDraft={};
+function closeFormHTML(run){
+  const st=stats(run), c=closeDraft;
+  return `<h2>End run</h2>
+   ${st.n===0?'<div class="alert warn">No caliper checks were recorded.</div>':''}
+   <p class="meta" style="margin:0">${st.n} checks · avg ${st.n?fmtIn(st.avg):'-'} · ${st.out||0} out of spec · ran ${durText(minsAgo(run.startedAt))}</p>
+   <span class="lbl">Flakes overall</span><div class="seg">${['Acceptable','Broken / irregular','Other'].map(x=>`<button type="button" class="chip${c.appearance===x?' on':''}" data-ap="${x}">${x}</button>`).join('')}</div>
+   <span class="lbl">Foreign material seen? (sticks, hulls, stones)</span><div class="seg two">${['No','Yes'].map(x=>`<button type="button" class="chip${c.fm===x?' on':''}" data-fm="${x}">${x}</button>`).join('')}</div>
+   ${c.fm==='Yes'?'<div class="alert bad"><b>Stop.</b> Segregate affected product and notify the lead / Quality.</div>':''}
+   <span class="lbl">Issues <span class="hint">(tap any)</span></span>${chipHTML(CONFIG.closeIssues,c.issues||[],'iss')}
+   <span class="lbl">Notes / sample reference <span class="hint" id="nh">${needNotes(run)?'(required)':'(optional)'}</span></span><textarea id="cNotes">${esc(c.notes||'')}</textarea>
+   <div id="closeErr"></div>
+   <div class="btns two"><button type="button" class="btn sec" id="closeCancel">Back</button><button type="button" class="btn danger" id="closeGo">End run</button></div>
+   <p class="hint">Cleanup goes on the Daily Cleaning Log. Ending the run does not release product.</p>`;
+}
+function needNotes(run){ const c=closeDraft; return c.fm==='Yes'||(c.appearance&&c.appearance!=='Acceptable')||(c.issues||[]).some(x=>x!=='None'); }
+function bindClose(run){
+  const c=closeDraft; const keepN=()=>{ c.notes=app.querySelector('#cNotes').value; };
+  app.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{ keepN(); c.appearance=b.dataset.ap; render(); }));
+  app.querySelectorAll('[data-fm]').forEach(b=>b.addEventListener('click',()=>{ keepN(); c.fm=b.dataset.fm; render(); }));
+  app.querySelectorAll('[data-iss]').forEach(b=>b.addEventListener('click',()=>{ keepN(); const v=b.dataset.iss; let l=c.issues||[];
+    l = v==='None' ? (l.includes('None')?[]:['None']) : (l.includes(v)?l.filter(x=>x!==v):l.filter(x=>x!=='None').concat(v)); c.issues=l; render(); }));
+  app.querySelector('#closeCancel').addEventListener('click',()=>{ keepN(); state.closing=false; render(); });
+  app.querySelector('#closeGo').addEventListener('click',()=>{
+    keepN(); const errs=[];
+    if(!c.appearance) errs.push('Tap how the flakes looked.');
+    if(!c.fm) errs.push('Answer the foreign material question.');
+    if(needNotes(run)&&!(c.notes||'').trim()) errs.push('Write a short note on the issue and what was done.');
+    if(errs.length){ app.querySelector('#closeErr').innerHTML=`<div class="alert bad">${errs.join('<br>')}</div>`; return; }
+    run.close={at:nowISO(),appearance:c.appearance,foreignMaterial:c.fm,issues:(c.issues||[]).join(', '),notes:(c.notes||'').trim(),cleaningRef:'',closedBy:operator()};
+    run.status='closed'; closeDraft={}; state.closing=false; commit(run,'run:close'); toast('Run ended'); state.view='summary'; render(); window.scrollTo(0,0);
+  });
+}
+
+/* ================= Summary / history ================= */
+function flagged(r){ const st=stats(r),c=r.close||{}; return st.out||c.foreignMaterial==='Yes'||(c.appearance&&c.appearance!=='Acceptable'); }
+function renderSummary(run){
+  if(!run){ state.view=null; return render(); }
+  const st=stats(run), c=run.close||{}, fl=flagged(run);
+  const fs=formState(run), qf=run.qualityForm||{};
+  const quality={html:`<div class="${fs==='sent'?'alert info':'alert warn'}" style="margin-top:14px"><b>${fs==='sent'?'Sent to Quality':fs==='opened'?'Form opened. Finish it:':'Send this run to Quality'}</b>
+    <div class="meta" style="margin-top:4px">${fs==='sent'?'Confirmed '+fmtDT(qf.submittedAt)+' by '+esc(qf.confirmedBy||''):fs==='opened'?'Check the answers, tap <b>Submit</b> in the form, then come back and tap <b>I submitted it</b>.':'Opens the Quality form with this run already filled in. Tap Submit there.'}${qf.truncated?' <br>Long check log was shortened in the form. The full log stays in the app.':''}</div>
+    <div class="btns">${fs==='opened'?'<button type="button" class="btn" id="subDone">✓ I submitted it</button>':''}
+    <button type="button" class="btn ${fs==='notsent'?'':'sec'}" id="sendQ">${fs==='notsent'?'Send to Quality':'Open the form again'}</button></div></div>`};
+  app.innerHTML=`<div class="card"><div class="tl-top"><h2 style="margin:0">${esc(run.product)} · ${esc(run.finishedLot||'-')}</h2>
+    <span class="pill ${run.status==='open'?'info':(fl?'warn':'ok')}">${run.status==='open'?'OPEN':(fl?'ENDED – REVIEW':'ENDED')}</span></div>
+    <dl class="kv" style="margin-top:12px"><dt>Input lot</dt><dd>${esc(run.inputLot)}</dd><dt>Work order</dt><dd>${esc(run.workOrder||'-')}</dd>
+    <dt>Operator</dt><dd>${esc(run.operator)}</dd><dt>Pre-op</dt><dd>${esc(run.releaseRef)}</dd>
+    <dt>Started</dt><dd>${fmtDT(run.startedAt)}</dd><dt>Ended</dt><dd>${fmtDT(c.at)||'-'}</dd><dt>Spec</dt><dd>${fmtIn(run.specMin)}–${fmtIn(run.specMax)}</dd>
+    <dt>Checks</dt><dd>${st.n}${st.n?` (avg ${fmtIn(st.avg)}, ${fmtIn(st.min)}–${fmtIn(st.max)}, ${st.out} out)`:''}</dd>
+    ${run.close?`<dt>Flakes</dt><dd>${esc(c.appearance)}</dd><dt>Foreign material</dt><dd>${esc(c.foreignMaterial)}</dd><dt>Issues</dt><dd>${esc(c.issues||'-')}</dd><dt>Notes</dt><dd>${esc(c.notes||'-')}</dd><dt>Ended by</dt><dd>${esc(c.closedBy)}</dd>`:''}</dl>
+    ${st.n>=2?'<canvas class="chart" id="chart"></canvas>':''}
+    ${CONFIG.qualityForm.enabled&&run.status==='closed'?quality.html:''}
+    <div class="btns two"><button type="button" class="btn sec" id="printBtn">Print</button><button type="button" class="btn sec" id="csvBtn">Export CSV</button></div>
+    ${db.settings.qualityEmail?'<div class="btns"><button type="button" class="btn sec" id="mailBtn">Email to Quality</button></div>':''}
+    <div class="btns"><button type="button" class="btn" id="doneBtn">Done</button></div></div>
+    <div class="card"><h3>Entries</h3>${timelineHTML(run,false)}</div>`;
+  if(st.n>=2) drawChart(app.querySelector('#chart'),run);
+  const sq=app.querySelector('#sendQ'); if(sq) sq.addEventListener('click',()=>{ openForm(run); setTimeout(render,200); });
+  const sd=app.querySelector('#subDone'); if(sd) sd.addEventListener('click',()=>{ confirmSubmitted(run); toast('Marked as sent to Quality'); render(); });
+  app.querySelector('#printBtn').addEventListener('click',()=>printRun(run));
+  app.querySelector('#csvBtn').addEventListener('click',()=>download(`rolling_${run.finishedLot||run.inputLot}_${run.startedAt.slice(0,10)}.csv`,toCSV([run]),'text/csv'));
+  const mb=app.querySelector('#mailBtn'); if(mb) mb.addEventListener('click',()=>{ location.href=mailtoFor(run); });
+  app.querySelector('#doneBtn').addEventListener('click',()=>{ state.view=null; state.runId=null; render(); });
+}
+function renderHistory(){
+  const runs=db.runs;
+  app.innerHTML=`<div class="card"><h2>Run history</h2><input id="q" placeholder="Search lot, product, operator" aria-label="Search"><ul class="runlist" id="list"></ul></div>
+${isManager()?`
+   <div class="card"><h3>Export</h3><p class="meta">Saved on this device only. Export and send to Quality daily.</p>
+   <div class="btns two"><button type="button" class="btn sec" id="csvToday">CSV — today</button><button type="button" class="btn sec" id="csvAll">CSV — all</button></div>
+   <div class="btns"><button type="button" class="btn sec" id="jsonAll">Backup file</button></div></div>
+   <div class="card"><h3>Export for SharePoint lists</h3><p class="meta">Flat, one-row-per-record files with stable IDs (RunId, EntryId) so imports and flows can update instead of duplicate.</p>
+   <div class="btns two"><button type="button" class="btn sec" id="csvRuns">Runs CSV</button><button type="button" class="btn sec" id="csvEvents">Checks CSV</button></div>
+   <div class="btns"><button type="button" class="btn sec" id="jsonList">List-ready JSON</button></div></div>`:`<div class="card"><h3>Exports &amp; backup</h3><p class="meta">Bulk exports and backups are for QA and managers.</p><div class="btns"><button type="button" class="btn sec" id="unlockExp">🔒 Manager unlock</button></div></div>`}`;
+  const onClick=(sel,fn)=>{ const e=app.querySelector(sel); if(e) e.addEventListener('click',fn); };
+  onClick('#unlockExp',()=>{ state.view='lock'; state.lockReturn='history'; render(); });
+  const list=app.querySelector('#list');
+  const draw=q=>{ q=(q||'').toLowerCase(); const f=runs.filter(r=>!q||[r.inputLot,r.finishedLot,r.product,r.operator,r.workOrder].join(' ').toLowerCase().includes(q));
+    list.innerHTML=f.length?f.map(r=>{const st=stats(r); return `<li><div><b>${esc(r.finishedLot||r.inputLot)}</b> <span class="pill ${r.status==='open'?'info':(flagged(r)?'warn':'ok')}">${r.status==='open'?'OPEN':(flagged(r)?'REVIEW':'ENDED')}</span>${syncPill(r)}${formPill(r)}
+      <div class="meta">${esc(r.product)} · ${fmtDT(r.startedAt)} · ${st.n} checks${st.n?' · avg '+fmtIn(st.avg):''}</div></div><button type="button" class="btn small sec" data-view="${r.id}">View</button></li>`;}).join(''):'<li class="meta">No runs found.</li>';
+    list.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{ const r=getRun(b.dataset.view); state.runId=r.id;
+      if(r.status==='open'){ state.tab='run'; state.view=null; setTabs(); } else state.view='summary'; render(); })); };
+  draw(''); app.querySelector('#q').addEventListener('input',e=>draw(e.target.value));
+  const today=new Date().toDateString();
+  onClick('#csvToday',()=>{ const t=runs.filter(r=>new Date(r.startedAt).toDateString()===today); if(!t.length)return toast('No runs today'); download(`rolling_log_${new Date().toISOString().slice(0,10)}.csv`,toCSV(t),'text/csv'); });
+  onClick('#csvAll',()=>{ if(!runs.length)return toast('No runs to export'); download(`rolling_log_all_${new Date().toISOString().slice(0,10)}.csv`,toCSV(runs),'text/csv'); });
+  const dstamp=new Date().toISOString().slice(0,10);
+  onClick('#csvRuns',()=>{ if(!runs.length)return toast('No runs to export'); download(`rolling_runs_${dstamp}.csv`,listCSV(runs.map(mapRun)),'text/csv'); });
+  onClick('#csvEvents',()=>{ const rows=[]; runs.forEach(r=>r.entries.forEach(e=>rows.push(mapEvent(e,r)))); if(!rows.length)return toast('No checks to export'); download(`rolling_checks_${dstamp}.csv`,listCSV(rows),'text/csv'); });
+  onClick('#jsonList',()=>{ if(!runs.length)return toast('No runs to export'); download(`rolling_list_ready_${dstamp}.json`,JSON.stringify({schema:SYNC_SCHEMA,exportedAt:nowISO(),runs:runs.map(r=>({run:mapRun(r),events:r.entries.map(e=>mapEvent(e,r))}))},null,2),'application/json'); });
+  onClick('#jsonAll',()=>download(`rolling_log_backup_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json'));
+}
+
+/* ================= Settings ================= */
+function renderSettings(){
+  const s=db.settings;
+  app.innerHTML=`${managerCardHTML()}<div class="card"><h2>Operators</h2><p class="meta">Tap a name to remove it.</p>${chipHTML(s.operators,null,'rmop')}
+    <div class="btns"><button type="button" class="btn sec" id="addOpBtn">+ Add operator</button></div></div>
+   ${s.configManaged?`<div class="card"><h2>Quality settings</h2><p class="meta" style="margin:0">Products, thickness specs, names and button lists are set by Quality in <b>config.json</b> and cannot be changed on this phone.</p>
+    <p class="meta" id="cfgInfo" style="margin:8px 0 0">${s.configInfo?`Version <b>${esc(s.configInfo.version||'n/a')}</b>${s.configInfo.updated?' · updated '+esc(s.configInfo.updated):''}<br>Last checked ${fmtDT(s.configInfo.loadedAt)} · ${esc(s.configInfo.source)}${s.configInfo.lastError?' ('+esc(s.configInfo.lastError)+')':''}`:'Not loaded yet.'}</p>
+    <div class="btns"><button type="button" class="btn sec" id="cfgNow">Check for updated settings</button></div></div>`:`<div class="card"><h3>Central settings</h3><p class="meta" style="margin:0">No config.json found yet. This phone is using its own built-in settings.</p><div class="btns"><button type="button" class="btn sec" id="cfgNow">Check for config.json</button></div></div>`}
+   <div class="card ${s.configManaged?'hidden':''}"><h2>Products & thickness spec (in)</h2><div id="specRows">${Object.entries(s.products).map(([p,[mn,mx]])=>`
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:6px;align-items:center;margin-bottom:6px">
+     <b>${esc(p)}</b><input data-min="${esc(p)}" inputmode="decimal" value="${mn}" aria-label="${esc(p)} min"><input data-max="${esc(p)}" inputmode="decimal" value="${mx}" aria-label="${esc(p)} max">
+     <button type="button" class="link" data-rmp="${esc(p)}">Remove</button></div>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:6px"><input id="newProd" placeholder="New product code" autocapitalize="characters"><button type="button" class="btn small" id="addProd">Add</button></div>
+    <div id="specErr"></div><div class="btns"><button type="button" class="btn" id="saveSpec">Save specs</button></div></div>
+   <div class="card"><h2>Device</h2>
+    <span class="lbl">Device name</span><input id="dev" value="${esc(s.deviceName)}" placeholder="e.g. Roller Tablet 1">
+    <span class="lbl">Check reminder (minutes, 0 = off)</span><input id="rem" inputmode="numeric" value="${+s.reminderMin||0}" ${s.configManaged?'disabled':''}>
+    <span class="lbl">Keep screen on during a run</span><div class="seg two"><button type="button" class="chip${s.keepAwake!==false?' on':''}" data-wake="1">On</button><button type="button" class="chip${s.keepAwake===false?' on':''}" data-wake="0">Off</button></div>
+    <span class="lbl">Reminder sound / vibration</span><div class="seg two"><button type="button" class="chip${s.sound?' on':''}" data-snd="1">On</button><button type="button" class="chip${!s.sound?' on':''}" data-snd="0">Off</button></div>
+    <span class="lbl">Quality email (optional)</span><input id="qem" type="email" value="${esc(s.qualityEmail||'')}">
+    <div id="devErr"></div><div class="btns"><button type="button" class="btn" id="saveDev">Save</button></div></div>
+   ${CONFIG.features.sync?`<div class="card"><h2>Data sync <span class="pill ${syncEnabled()?'ok':'void'}">${syncEnabled()?'ON':'OFF'}</span></h2>
+    <p class="meta">Optional. Sends each run and its checks to a Power Automate flow (for example, to fill SharePoint lists). Off until you save a URL. Records always stay on this device too.</p>
+    <span class="lbl">Mode</span><div class="chips">${Object.keys(Adapters).map(k=>`<button type="button" class="chip${s.sync.mode===k?' on':''}" data-smode="${k}">${esc(Adapters[k].label)}</button>`).join('')}</div>
+    <span class="lbl">Flow URL (https)</span><input id="syncUrl" value="${esc(s.sync.url||'')}" placeholder="https://…" autocomplete="off">
+    <span class="lbl">Checks flow URL <span class="hint">(optional, separate small flow for checks)</span></span><input id="syncEv" value="${esc(s.sync.eventsUrl||'')}" placeholder="https://…" autocomplete="off">
+    <div id="syncErr"></div><p class="meta" id="syncStatus" style="margin:10px 0 0">${esc(syncStatusText())}</p>
+    <div class="btns two"><button type="button" class="btn sec" id="syncSave">Save sync</button><button type="button" class="btn sec" id="syncPing">Send test</button></div>
+    <div class="btns"><button type="button" class="btn" id="syncNowBtn">Send queued runs now</button></div></div>`:''}
+   <div class="card"><h3>Restore backup</h3><input type="file" id="imp" accept=".json,application/json" aria-label="Backup file"></div>
+   <div class="card"><p class="meta" style="margin:0">CIVC Rolling Log v${CONFIG.appVersion}. Records are stored in this browser on this device. Clearing browser data deletes them.</p></div>`;
+  bindManagerCard();
+  app.querySelectorAll('[data-rmop]').forEach(b=>b.addEventListener('click',()=>{ if(!confirm('Remove '+b.dataset.rmop+'?'))return; s.operators=s.operators.filter(x=>x!==b.dataset.rmop); if(s.lastOperator===b.dataset.rmop)s.lastOperator=''; save(); render(); }));
+  app.querySelector('#addOpBtn').addEventListener('click',()=>{ state.tab='run'; setTabs(); state.view='who'; render(); });
+  app.querySelectorAll('[data-rmp]').forEach(b=>b.addEventListener('click',()=>{ if(Object.keys(s.products).length<2)return toast('Keep at least one product'); if(!confirm('Remove '+b.dataset.rmp+'?'))return; delete s.products[b.dataset.rmp]; save(); render(); }));
+  app.querySelector('#addProd').addEventListener('click',()=>{ const p=app.querySelector('#newProd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''); if(!p)return; if(s.products[p])return toast('Already listed');
+    s.products[p]=[CONFIG.products.OROM?CONFIG.products.OROM[0]:0.02,CONFIG.products.OROM?CONFIG.products.OROM[1]:0.035]; save(); toast(p+' added — confirm its spec'); render(); });
+  app.querySelector('#saveSpec').addEventListener('click',()=>{ const nw={}; let bad='';
+    Object.keys(s.products).forEach(p=>{ const mn=num(app.querySelector(`[data-min="${p}"]`).value), mx=num(app.querySelector(`[data-max="${p}"]`).value);
+      if(isNaN(mn)||isNaN(mx)||mn<=0||mx<=mn) bad=p; nw[p]=[mn,mx]; });
+    if(bad){ app.querySelector('#specErr').innerHTML=`<div class="alert bad">${esc(bad)}: min must be less than max.</div>`; return; }
+    s.products=nw; save(); toast('Specs saved'); });
+  const cn=app.querySelector('#cfgNow'); if(cn) cn.addEventListener('click',async()=>{ await loadRemoteConfig(true); render(); });
+  app.querySelectorAll('[data-wake]').forEach(b=>b.addEventListener('click',()=>{ s.keepAwake=b.dataset.wake==='1'; save(); updateWake(); render(); }));
+  app.querySelectorAll('[data-snd]').forEach(b=>b.addEventListener('click',()=>{ s.sound=b.dataset.snd==='1'; save(); render(); }));
+  const readSync=()=>{ const u=app.querySelector('#syncUrl'),v=app.querySelector('#syncEv'); if(u)s.sync.url=u.value.trim(); if(v)s.sync.eventsUrl=v.value.trim(); };
+  app.querySelectorAll('[data-smode]').forEach(b=>b.addEventListener('click',()=>{ readSync(); s.sync.mode=b.dataset.smode; save(); render(); }));
+  const sv=app.querySelector('#syncSave'); if(sv){
+    sv.addEventListener('click',()=>{ readSync(); const e=app.querySelector('#syncErr');
+      if(s.sync.mode==='webhook'&&!okUrl(s.sync.url)){ e.innerHTML='<div class="alert bad">Enter an https:// URL for the flow.</div>'; return; }
+      if(s.sync.eventsUrl&&!okUrl(s.sync.eventsUrl)){ e.innerHTML='<div class="alert bad">The checks URL must start with https://</div>'; return; }
+      save(); toast('Sync settings saved'); scheduleSync(); render(); });
+    app.querySelector('#syncPing').addEventListener('click',async()=>{ readSync(); if(!syncEnabled())return toast('Choose a mode and save a valid URL first');
+      try{ await postJSON(s.sync.url,{schema:SYNC_SCHEMA,kind:'ping',sentAt:nowISO(),deviceId:s.deviceId,device:s.deviceName}); toast('Test sent. Flow answered OK'); }
+      catch(e){ app.querySelector('#syncErr').innerHTML=`<div class="alert bad">Test failed: ${esc(e.message)}. The flow must answer 200 and allow this site (CORS).</div>`; } });
+    app.querySelector('#syncNowBtn').addEventListener('click',()=>{ readSync(); syncNow(true); }); }
+  app.querySelector('#saveDev').addEventListener('click',()=>{ const rem=Math.round(num(app.querySelector('#rem').value));
+    if(isNaN(rem)||rem<0||rem>720){ app.querySelector('#devErr').innerHTML='<div class="alert bad">Reminder must be 0–720 minutes.</div>'; return; }
+    s.deviceName=app.querySelector('#dev').value.trim(); if(!s.configManaged) s.reminderMin=rem; s.qualityEmail=app.querySelector('#qem').value.trim(); save(); toast('Saved'); });
+  app.querySelector('#imp').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f)return; const rd=new FileReader();
+    rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d||!Array.isArray(d.runs))throw 0; let n=0;
+      d.runs.forEach(r=>{ if(r&&r.id&&Array.isArray(r.entries)&&!getRun(r.id)){ db.runs.push(migrateRun(r)); n++; } });
+      db.runs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)); save(); toast(`Restored ${n} run(s)`); }catch(err){ toast('Not a valid backup file'); } };
+    rd.readAsText(f); });
+}
+
+/* ================= Chart ================= */
+function drawChart(cv,run){
+  if(!cv)return; const pts=checks(run), dpr=window.devicePixelRatio||1, W=cv.clientWidth||600, H=cv.clientHeight||160;
+  cv.width=W*dpr; cv.height=H*dpr; const g=cv.getContext('2d'); g.scale(dpr,dpr);
+  const vals=pts.map(p=>p.avg).concat([run.specMin,run.specMax]); let lo=Math.min(...vals),hi=Math.max(...vals); const pd=(hi-lo)*.15||.002; lo-=pd; hi+=pd;
+  const L=44,R=10,T=8,B=20, y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)), x=i=>L+(W-L-R)*(pts.length===1?.5:i/(pts.length-1));
+  g.fillStyle='#E4F4EA'; g.fillRect(L,y(run.specMax),W-L-R,y(run.specMin)-y(run.specMax));
+  g.strokeStyle='#9CCBAE'; g.setLineDash([4,4]); [run.specMin,run.specMax].forEach(v=>{g.beginPath();g.moveTo(L,y(v));g.lineTo(W-R,y(v));g.stroke();}); g.setLineDash([]);
+  g.fillStyle='#5E6E7D'; g.font='11px system-ui,sans-serif'; g.textAlign='right'; [run.specMin,run.specMax].forEach(v=>g.fillText(v.toFixed(3),L-6,y(v)+4));
+  g.textAlign='left'; g.fillText(fmtTime(pts[0].at),L,H-5); if(pts.length>1){ g.textAlign='right'; g.fillText(fmtTime(pts[pts.length-1].at),W-R,H-5); }
+  run.entries.filter(e=>e.type==='adjust'&&!e.voided).forEach(e=>{ const t=new Date(e.at); let i=pts.findIndex(p=>new Date(p.at)>t); if(i<1)return;
+    const xx=(x(i-1)+x(i))/2; g.strokeStyle='#17365D'; g.setLineDash([2,3]); g.beginPath(); g.moveTo(xx,T); g.lineTo(xx,H-B); g.stroke(); g.setLineDash([]); });
+  g.strokeStyle='#176B78'; g.lineWidth=2; g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(x(i),y(p.avg)):g.moveTo(x(i),y(p.avg))); g.stroke();
+  pts.forEach((p,i)=>{ g.fillStyle=p.inSpec?'#176B78':'#B3261E'; g.beginPath(); g.arc(x(i),y(p.avg),4.5,0,7); g.fill(); });
+}
+
+/* ================= Export / print / email ================= */
+function csvCell(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v))v="'"+v; return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function toCSV(runs){
+  const head=['Run ID','Status','Product','Work order','Input lot','Finished lot','Finished lot auto','Pre-op','Spec min','Spec max','Run started','Run ended','Entry type','Entry time','Entry operator','Readings (in)','Average (in)','In spec','Observation / adjustment','Voided','Void reason','Flakes overall','Foreign material','Issues','Close notes','Ended by','Device'];
+  const rows=[head];
+  runs.forEach(r=>{ const c=r.close||{}; const base=[r.id,r.status,r.product,r.workOrder,r.inputLot,r.finishedLot,r.finishedLotAuto?'Yes':'No',r.releaseRef,r.specMin,r.specMax,r.startedAt,c.at||''];
+    const tail=[c.appearance||'',c.foreignMaterial||'',c.issues||'',c.notes||'',c.closedBy||'',r.device||''];
+    if(!r.entries.length) rows.push([...base,'','','','','','','','','',...tail]);
+    r.entries.forEach(e=>rows.push([...base,e.type==='check'?'Thickness check':'Adjustment',e.at,e.operator,e.readings?e.readings.join(' | '):'',e.avg==null?'':e.avg,e.type==='check'?(e.inSpec?'Yes':'No'):'',
+      e.type==='check'?e.note:(e.text+(e.why?' — '+e.why:'')),e.voided?'Yes':'No',e.voidReason||'',...tail])); });
+  return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+}
+function download(name,content,type){ const blob=new Blob([content],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name.replace(/[^\w.\-]/g,'_');
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); toast('File downloaded'); }
+function mailtoFor(run){ const st=stats(run),c=run.close||{};
+  const L=[`Rolling run ${run.finishedLot||run.inputLot} (${run.product})`,`Input lot: ${run.inputLot}`,`Started ${fmtDT(run.startedAt)}, ended ${fmtDT(c.at)||'open'}`,`Spec ${run.specMin}-${run.specMax} in`,
+   `Checks: ${st.n}${st.n?`, avg ${st.avg.toFixed(4)}, ${st.out} out of spec`:''}`,`Flakes: ${c.appearance||'-'}  Foreign material: ${c.foreignMaterial||'-'}  Issues: ${c.issues||'-'}`,`Notes: ${c.notes||'-'}`,'',
+   ...run.entries.filter(e=>!e.voided).map(e=>e.type==='check'?`${fmtTime(e.at)} check ${e.avg.toFixed(4)} ${e.inSpec?'in':'OUT'} ${e.operator}${e.note?' - '+e.note:''}`:`${fmtTime(e.at)} ADJ ${e.text}`)];
+  return `mailto:${encodeURIComponent(db.settings.qualityEmail)}?subject=${encodeURIComponent('Rolling log '+(run.finishedLot||run.inputLot))}&body=${encodeURIComponent(L.join('\n').slice(0,1500))}`; }
+function printRun(run){ const st=stats(run),c=run.close||{};
+  document.getElementById('printArea').innerHTML=`<h1>CIVC Rolling Production Log</h1>
+   <table><tr><th>Product</th><td>${esc(run.product)}</td><th>Work order</th><td>${esc(run.workOrder||'-')}</td></tr>
+   <tr><th>Input lot</th><td>${esc(run.inputLot)}</td><th>Finished lot</th><td>${esc(run.finishedLot||'-')}</td></tr>
+   <tr><th>Started</th><td>${fmtDT(run.startedAt)}</td><th>Ended</th><td>${fmtDT(c.at)||'Open'}</td></tr>
+   <tr><th>Operator</th><td>${esc(run.operator)}</td><th>Pre-op</th><td>${esc(run.releaseRef)}</td></tr>
+   <tr><th>Spec (in)</th><td>${run.specMin}–${run.specMax}</td><th>Summary</th><td>${st.n} checks${st.n?`, avg ${fmtIn(st.avg)}, ${st.out} out of spec`:''}</td></tr></table>
+   <table><tr><th>Time</th><th>Type</th><th>Readings (in)</th><th>Avg</th><th>Spec</th><th>Observation / adjustment</th><th>By</th></tr>
+   ${run.entries.map(e=>`<tr style="${e.voided?'text-decoration:line-through;color:#777':''}"><td>${fmtDT(e.at)}</td><td>${e.type==='check'?'Check':'Adjust'}</td><td>${e.readings?e.readings.join(', '):''}</td><td>${e.avg==null?'':e.avg.toFixed(4)}</td><td>${e.type==='check'?(e.inSpec?'In':'OUT'):''}</td><td>${esc(e.type==='check'?e.note:e.text+(e.why?' — '+e.why:''))}${e.voided?' [VOID]':''}</td><td>${esc(e.operator)}</td></tr>`).join('')||'<tr><td colspan="7">No entries</td></tr>'}</table>
+   <table><tr><th>Flakes overall</th><td>${esc(c.appearance||'-')}</td><th>Foreign material</th><td>${esc(c.foreignMaterial||'-')}</td></tr>
+   <tr><th>Issues</th><td colspan="3">${esc(c.issues||'-')}</td></tr><tr><th>Notes</th><td colspan="3">${esc(c.notes||'-')}</td></tr><tr><th>Ended by</th><td colspan="3">${esc(c.closedBy||'-')}</td></tr></table>
+   <p class="sig">QA review: ____________________ Date: __________ (record review only; not product release)</p>
+   <p style="font-size:8pt;color:#555">Printed ${new Date().toLocaleString()} · Run ${run.id} · App v${CONFIG.appVersion}</p>`;
+  window.print(); }
+
+/* ================= Timers ================= */
+setInterval(()=>{ const a=document.activeElement; const typing=a&&/INPUT|TEXTAREA/.test(a.tagName);
+  const padBusy=pad.vals.some(v=>v!=='');
+  if(state.tab==='run'&&!state.view&&!state.closing&&!typing&&!padBusy) render(); },60000);
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,extendMgr,true));
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) mgrUntil=0; else updateWake(); });
+setInterval(()=>{ if(mgrUntil&&Date.now()>mgrUntil){ mgrUntil=0; toast('Manager area locked'); if(state.tab==='settings'||(state.tab==='history'&&!state.view)) render(); } },10000);
+setInterval(()=>{ if(pendingRuns().length) syncNow(false); },300000);
+window.addEventListener('online',()=>syncNow(false));
+window.CIVCRolling={version:CONFIG.appVersion,schema:SYNC_SCHEMA,on:(n,f)=>bus.on(n,f),getData:()=>JSON.parse(JSON.stringify(db)),buildPayload:r=>buildPayload(r),mapRun,mapEvent,
+  syncNow:()=>syncNow(true),registerAdapter:(n,a)=>{ Adapters[n]=a; },registerRule:r=>{ Rules.push(r); }};
+window.addEventListener('storage',e=>{ if(e.key===CONFIG.storageKey){ db=load(); render(); } });
+render();
+loadRemoteConfig(false);
+})();
+</script>
+</body>
+</html>
